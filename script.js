@@ -19,7 +19,7 @@ const LIMITE_PRODUTOS = 20;
     Recebe um produto e retorna sua estrutura HTML.
     Essa função permite reutilizar a criação dos cards.
 */
-function criarCard(produto) {
+function criarCard(produto, individual = false) {
 
     return `
         <div class="product-card">
@@ -44,9 +44,15 @@ function criarCard(produto) {
                     R$ ${produto.price.toFixed(2)}
                 </div>
 
-                <button class="btn-buy">
-                    Comprar agora
-                </button>
+                ${individual ? `
+                    <p>
+                        ID: ${produto.id}
+                    </p>
+                ` : `
+                    <button class="btn-buy">
+                        Comprar agora
+                    </button>
+                `}
 
             </div>
 
@@ -193,38 +199,8 @@ if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInt
         // Converte os dados recebidos para JSON
         const produto = await resposta.json();
 
-        // Cria um card com as informações do produto encontrado
-        resultado.innerHTML = `
-            <div class="product-card">
-
-                <img
-                    src="${produto.thumbnail}"
-                    alt="${produto.title}"
-                    class="product-image"
-                >
-
-                <div class="product-info">
-
-                    <h3 class="product-title">
-                        ${produto.title}
-                    </h3>
-
-                    <p class="product-description">
-                        ${produto.description}
-                    </p>
-
-                    <div class="product-price">
-                        R$ ${produto.price.toFixed(2)}
-                    </div>
-
-                    <p>
-                        ID: ${produto.id}
-                    </p>
-
-                </div>
-
-            </div>
-        `;
+        // Cria o card da consulta individual
+        resultado.innerHTML = criarCard(produto, true);
 
     } catch (erro) {
 
