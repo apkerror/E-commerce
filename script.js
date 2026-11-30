@@ -108,22 +108,15 @@ async function carregaProdutos() {
 
         }    
 
-        // Limpa a mensagem de carregamento
-        container.innerHTML = "";
-
         /*
-            Percorre a lista de produtos recebida da API.
-            Para cada produto, cria um card HTML.
+            Gera o HTML de todos os produtos
+            e insere os cards no container de uma única vez.
         */
-        /*
-    Percorre os produtos recebidos da API
-    e utiliza a função criarCard para gerar o HTML.
-*/
-dados.products.forEach(produto => {
+        container.innerHTML = dados.products.map(produto => {
 
-    container.innerHTML += criarCard(produto);
+            return criarCard(produto);
 
-});
+        }).join("");
 
     } catch (erro) {
 
