@@ -11,6 +11,49 @@ const API_URL = "https://dummyjson.com/products";
 */
 const LIMITE_PRODUTOS = 20;
 
+// ==================================================
+// FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
+// ==================================================
+
+/*
+    Recebe um produto e retorna sua estrutura HTML.
+    Essa função permite reutilizar a criação dos cards.
+*/
+function criarCard(produto) {
+
+    return `
+        <div class="product-card">
+
+            <img
+                src="${produto.thumbnail}"
+                alt="${produto.title}"
+                class="product-image"
+            >
+
+            <div class="product-info">
+
+                <h3 class="product-title">
+                    ${produto.title}
+                </h3>
+
+                <p class="product-description">
+                    ${produto.description}
+                </p>
+
+                <div class="product-price">
+                    R$ ${produto.price.toFixed(2)}
+                </div>
+
+                <button class="btn-buy">
+                    Comprar agora
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+}
 
 // ==================================================
 // FUNÇÃO PARA CARREGAR OS PRODUTOS
@@ -66,45 +109,15 @@ async function carregaProdutos() {
             Percorre a lista de produtos recebida da API.
             Para cada produto, cria um card HTML.
         */
-        dados.products.forEach(produto => {
+        /*
+    Percorre os produtos recebidos da API
+    e utiliza a função criarCard para gerar o HTML.
+*/
+dados.products.forEach(produto => {
 
-            // Cria o conteúdo HTML do card
-            const cardHTML = `
-                <div class="product-card">
+    container.innerHTML += criarCard(produto);
 
-                    <img
-                        src="${produto.thumbnail}"
-                        alt="${produto.title}"
-                        class="product-image"
-                    >
-
-                    <div class="product-info">
-
-                        <h3 class="product-title">
-                            ${produto.title}
-                        </h3>
-
-                        <p class="product-description">
-                            ${produto.description}
-                        </p>
-
-                        <div class="product-price">
-                            R$ ${produto.price.toFixed(2)}
-                        </div>
-
-                        <button class="btn-buy">
-                            Comprar agora
-                        </button>
-
-                    </div>
-
-                </div>
-            `;
-
-            // Insere o card dentro da lista de produtos
-            container.innerHTML += cardHTML;
-
-        });
+});
 
     } catch (erro) {
 
