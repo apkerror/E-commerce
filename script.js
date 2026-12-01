@@ -28,6 +28,7 @@ function criarCard(produto, individual = false) {
                 src="${produto.thumbnail}"
                 alt="${produto.title}"
                 class="product-image"
+                loading="lazy"
             >
 
             <div class="product-info">
