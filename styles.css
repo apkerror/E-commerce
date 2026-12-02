@@ -159,3 +159,19 @@ button:hover {
         width: auto;
     }
 }
+
+/* Adapta o grid de produtos para tablets */
+@media (max-width: 768px) {
+    #lista-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+/* Adapta o grid de produtos para celulares */
+@media (max-width: 500px) {
+    #lista-produtos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+}
