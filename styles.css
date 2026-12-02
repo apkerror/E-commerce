@@ -151,13 +151,25 @@ button:hover {
 
 /* Adapta a área de consulta para telas pequenas */
 @media (max-width: 500px) {
+
     .consulta {
         flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
     }
 
     .consulta input {
-        width: auto;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
     }
+
+    .consulta button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+    }
+
 }
 
 /* Adapta o grid de produtos para tablets */
