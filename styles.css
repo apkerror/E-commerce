@@ -151,11 +151,122 @@ button:hover {
 
 /* Adapta a área de consulta para telas pequenas */
 @media (max-width: 500px) {
+
     .consulta {
         flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
     }
 
     .consulta input {
-        width: auto;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .consulta button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+    }
+
+}
+
+/* Adapta o grid de produtos para tablets */
+@media (max-width: 768px) {
+    #lista-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+/* Adapta o grid de produtos para celulares */
+@media (max-width: 500px) {
+    #lista-produtos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+}
+
+/* Ajusta os espaçamentos e títulos para tablets */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Ajusta os espaçamentos e títulos para celulares */
+@media (max-width: 500px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .consulta {
+        margin-bottom: 20px;
+    }
+
+    #resultado-consulta {
+        margin-bottom: 20px;
+    }
+}
+
+/* Adapta os cards e imagens para tablets */
+@media (max-width: 768px) {
+    .product-image {
+        height: 180px;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+}
+
+/* Adapta os cards e imagens para celulares */
+@media (max-width: 500px) {
+    .product-image {
+        height: 160px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-title {
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .product-description {
+        min-height: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .btn-buy {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
     }
 }
