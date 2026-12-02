@@ -227,3 +227,46 @@ button:hover {
         margin-bottom: 20px;
     }
 }
+
+/* Adapta os cards e imagens para tablets */
+@media (max-width: 768px) {
+    .product-image {
+        height: 180px;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+}
+
+/* Adapta os cards e imagens para celulares */
+@media (max-width: 500px) {
+    .product-image {
+        height: 160px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-title {
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .product-description {
+        min-height: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .btn-buy {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+    }
+}
