@@ -5,6 +5,62 @@
 */
 const API_URL = "https://dummyjson.com/products";
 
+/*
+    Define a quantidade máxima de produtos
+    disponíveis no catálogo.
+*/
+const LIMITE_PRODUTOS = 20;
+
+// ==================================================
+// FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
+// ==================================================
+
+/*
+    Recebe um produto e retorna sua estrutura HTML.
+    Essa função permite reutilizar a criação dos cards.
+*/
+function criarCard(produto, individual = false) {
+
+    return `
+        <div class="product-card">
+
+            <img
+                src="${produto.thumbnail}"
+                alt="${produto.title}"
+                class="product-image"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+
+                <h3 class="product-title">
+                    ${produto.title}
+                </h3>
+
+                <p class="product-description">
+                    ${produto.description}
+                </p>
+
+                <div class="product-price">
+                    R$ ${produto.price.toFixed(2)}
+                </div>
+
+                ${individual ? `
+                    <p>
+                        ID: ${produto.id}
+                    </p>
+                ` : `
+                    <button class="btn-buy">
+                        Comprar agora
+                    </button>
+                `}
+
+            </div>
+
+        </div>
+    `;
+
+}
 
 // ==================================================
 // FUNÇÃO PARA CARREGAR OS PRODUTOS
@@ -30,7 +86,7 @@ async function carregaProdutos() {
             O parâmetro limit=20 determina que serão buscados
             somente 20 produtos.
         */
-        const resposta = await fetch(`${API_URL}?limit=20`);
+        const resposta = await fetch(`${API_URL}?limit=${LIMITE_PRODUTOS}`);
 
         // Verifica se a requisição foi realizada corretamente
         if (!resposta.ok) {
@@ -43,52 +99,25 @@ async function carregaProdutos() {
         */
         const dados = await resposta.json();
 
-        // Limpa a mensagem de carregamento
-        container.innerHTML = "";
+        /*
+            Verifica se a API retornou uma lista
+            de produtos válida.
+        */
+        if (!Array.isArray(dados?.products)) {
+
+            throw new Error("Formato de dados inválido.");
+
+        }    
 
         /*
-            Percorre a lista de produtos recebida da API.
-            Para cada produto, cria um card HTML.
+            Gera o HTML de todos os produtos
+            e insere os cards no container de uma única vez.
         */
-        dados.products.forEach(produto => {
+        container.innerHTML = dados.products.map(produto => {
 
-            // Cria o conteúdo HTML do card
-            const cardHTML = `
-                <div class="product-card">
+            return criarCard(produto);
 
-                    <img
-                        src="${produto.thumbnail}"
-                        alt="${produto.title}"
-                        class="product-image"
-                    >
-
-                    <div class="product-info">
-
-                        <h3 class="product-title">
-                            ${produto.title}
-                        </h3>
-
-                        <p class="product-description">
-                            ${produto.description}
-                        </p>
-
-                        <div class="product-price">
-                            R$ ${produto.price.toFixed(2)}
-                        </div>
-
-                        <button class="btn-buy">
-                            Comprar agora
-                        </button>
-
-                    </div>
-
-                </div>
-            `;
-
-            // Insere o card dentro da lista de produtos
-            container.innerHTML += cardHTML;
-
-        });
+        }).join("");
 
     } catch (erro) {
 
@@ -126,12 +155,12 @@ async function consultaProduto() {
     // Obtém o valor digitado pelo usuário
     const id = campoId.value.trim();
 
-    // Verifica se o campo está vazio ou contém um ID inválido
-    if (id === "" || Number(id) < 1 || !Number.isInteger(Number(id))) {
+    // Verifica se o ID está dentro do intervalo permitido
+if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInteger(Number(id))) {
 
         resultado.innerHTML = `
             <p class="mensagem">
-                Digite um ID válido.
+                Digite um ID válido entre 1 e ${LIMITE_PRODUTOS}.
             </p>
         `;
 
@@ -151,53 +180,37 @@ async function consultaProduto() {
         */
         const resposta = await fetch(`${API_URL}/${id}`);
 
-        // Verifica se o produto foi encontrado
-        if (!resposta.ok) {
+        // Verifica se o produto não existe na API
+        if (resposta.status === 404) {
             throw new Error("Produto não encontrado.");
+        }
+
+        // Verifica outros erros na requisição
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar a API.");
         }
 
         // Converte os dados recebidos para JSON
         const produto = await resposta.json();
 
-        // Cria um card com as informações do produto encontrado
-        resultado.innerHTML = `
-            <div class="product-card">
-
-                <img
-                    src="${produto.thumbnail}"
-                    alt="${produto.title}"
-                    class="product-image"
-                >
-
-                <div class="product-info">
-
-                    <h3 class="product-title">
-                        ${produto.title}
-                    </h3>
-
-                    <p class="product-description">
-                        ${produto.description}
-                    </p>
-
-                    <div class="product-price">
-                        R$ ${produto.price.toFixed(2)}
-                    </div>
-
-                    <p>
-                        ID: ${produto.id}
-                    </p>
-
-                </div>
-
-            </div>
-        `;
+        // Cria o card da consulta individual
+        resultado.innerHTML = criarCard(produto, true);
 
     } catch (erro) {
 
-        // Informa ao usuário que o produto não foi encontrado
+        // Define uma mensagem de acordo com o erro ocorrido
+        let mensagem = "Não foi possível consultar o produto. Tente novamente.";
+
+        if (erro.message === "Produto não encontrado.") {
+
+            mensagem = "Produto não encontrado. Verifique o ID.";
+
+        }
+
+        // Exibe a mensagem de erro ao usuário
         resultado.innerHTML = `
             <p class="mensagem">
-                Produto não encontrado. Verifique o ID.
+                ${mensagem}
             </p>
         `;
 
@@ -218,6 +231,22 @@ async function consultaProduto() {
     no botão de consulta e executa a função correspondente.
 */
 document.getElementById("btn-consultar").addEventListener("click", consultaProduto);
+
+/*
+    Permite consultar um produto pressionando
+    a tecla Enter no campo de ID.
+*/
+document.getElementById("produto-id").addEventListener("keydown", function(evento) {
+
+    if (evento.key === "Enter") {
+
+        evento.preventDefault();
+
+        consultaProduto();
+
+    }
+
+});
 
 
 // ==================================================

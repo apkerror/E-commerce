@@ -27,6 +27,13 @@
                 <span class="store-logo-name">E-commerce</span>
             </a>
 
+            <!-- Menu de navegação -->
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="#topo">Início</a>
+                <a href="#consulta">Consultar produto</a>
+                <a href="#produtos">Produtos</a>
+            </nav>
+
         </div>
     </header>
 
@@ -37,7 +44,7 @@
         <h1>Catálogo de Produtos</h1>
 
         <!-- Área destinada à consulta individual de produtos -->
-        <div class="consulta">
+        <div class="consulta" id="consulta">
 
             <!-- Campo onde o usuário digita o ID do produto -->
             <input
@@ -58,7 +65,7 @@
         <div id="resultado-consulta"></div>
 
         <!-- Subtítulo da lista de produtos -->
-        <h2>Todos os Produtos</h2>
+        <h2 id="produtos">Todos os Produtos</h2>
 
         <!-- Área onde o JavaScript vai inserir os cards dos produtos -->
         <div id="lista-produtos">
