@@ -1,4 +1,3 @@
-/* Define a paleta de cores do projeto */
 :root {
     --cor-primaria: #164E63;
     --cor-secundaria: #EA580C;
@@ -9,7 +8,6 @@
     --cor-texto: #64748B;
 }
 
-/* Define a aparência geral da página */
 body {
     margin: 0;
     padding: 20px;
@@ -17,14 +15,13 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Estiliza o cabeçalho */
+/* Cabeçalho */
 .site-header {
     margin: -20px -20px 32px;
     background-color: var(--cor-primaria);
     color: var(--cor-branco);
 }
 
-/* Organiza logo, menu e carrinho */
 .header-content {
     box-sizing: border-box;
     display: flex;
@@ -38,7 +35,6 @@ body {
     padding: 12px 24px;
 }
 
-/* Estiliza a logo da loja */
 .store-logo {
     display: inline-flex;
     flex-shrink: 0;
@@ -50,7 +46,6 @@ body {
     text-decoration: none;
 }
 
-/* Destaca a letra da logo */
 .store-logo-mark {
     display: grid;
     width: 40px;
@@ -62,14 +57,12 @@ body {
     font-size: 1.2rem;
 }
 
-/* Organiza os links do menu */
 .main-nav {
     display: flex;
     align-items: center;
     gap: 24px;
 }
 
-/* Estiliza os links do menu */
 .main-nav a {
     color: var(--cor-branco);
     font-size: 0.95rem;
@@ -78,13 +71,11 @@ body {
     transition: color 0.2s ease;
 }
 
-/* Destaca links ao passar o mouse ou navegar pelo teclado */
 .main-nav a:hover,
 .main-nav a:focus-visible {
     color: #FED7AA;
 }
 
-/* Estiliza o botão do carrinho */
 .cart-button {
     display: grid;
     flex-shrink: 0;
@@ -97,31 +88,250 @@ body {
     color: var(--cor-branco);
 }
 
-/* Mantém o ícone do carrinho centralizado */
 .cart-button svg {
     display: block;
 }
 
-/* Indica o foco do teclado no botão do carrinho */
 .cart-button:focus-visible {
     outline: 3px solid var(--cor-branco);
     outline-offset: 3px;
 }
 
-/* Organiza o conteúdo principal e limita sua largura */
+/* Carrossel */
+.hero-carousel {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto 34px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(125deg, var(--cor-primaria), #0F3544);
+    color: var(--cor-branco);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+.carousel-slides {
+    position: relative;
+    min-height: 340px;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+    padding: 42px 92px 62px 64px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(24px);
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        visibility 0.45s ease;
+}
+
+.carousel-slide.is-active {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.carousel-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 590px;
+}
+
+.carousel-eyebrow {
+    margin: 0 0 12px;
+    color: #FED7AA;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.carousel-copy h2 {
+    margin: 0 0 14px;
+    color: var(--cor-branco);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.1;
+}
+
+.carousel-copy > p:not(.carousel-eyebrow) {
+    max-width: 500px;
+    margin: 0 0 24px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.carousel-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 18px;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-cta:hover {
+    background-color: var(--cor-hover);
+    transform: translateY(-2px);
+}
+
+.carousel-cta:focus-visible {
+    outline: 3px solid var(--cor-branco);
+    outline-offset: 3px;
+}
+
+.carousel-art {
+    position: relative;
+    display: grid;
+    flex: 0 0 250px;
+    width: 250px;
+    height: 240px;
+    place-items: center;
+}
+
+.carousel-art::before,
+.carousel-art::after {
+    position: absolute;
+    content: "";
+    border-radius: 50%;
+}
+
+.carousel-art::before {
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.carousel-art::after {
+    width: 170px;
+    height: 170px;
+    background-color: rgba(234, 88, 12, 0.2);
+}
+
+.carousel-art-card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 132px;
+    height: 132px;
+    place-items: center;
+    border-radius: 32px;
+    background-color: var(--cor-secundaria);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2);
+    color: var(--cor-branco);
+    font-size: 5rem;
+    font-weight: 700;
+    transform: rotate(-7deg);
+    animation: carousel-float 4s ease-in-out infinite;
+}
+
+.carousel-badge,
+.carousel-art-tag {
+    position: absolute;
+    z-index: 2;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    animation: carousel-float 4.5s ease-in-out infinite;
+}
+
+.carousel-badge {
+    top: 24px;
+    right: 0;
+}
+
+.carousel-art-tag {
+    bottom: 24px;
+    left: 0;
+    animation-delay: 0.5s;
+}
+
+.carousel-controls {
+    position: absolute;
+    z-index: 3;
+    right: 24px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carousel-arrow {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.carousel-indicators {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px;
+}
+
+button.carousel-indicator {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--cor-branco);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+button.carousel-indicator:hover {
+    background-color: #FED7AA;
+}
+
+button.carousel-indicator[aria-current="true"] {
+    background-color: var(--cor-branco);
+    transform: scale(1.2);
+}
+
+@keyframes carousel-float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+/* Conteúdo principal */
 .container {
     max-width: 1400px;
     margin: auto;
 }
 
-/* Estiliza o título principal */
 h1 {
     text-align: center;
     color: #0F172A;
     margin-bottom: 30px;
 }
 
-/* Organiza os elementos da área de consulta */
 .consulta {
     display: flex;
     justify-content: center;
@@ -129,7 +339,6 @@ h1 {
     margin-bottom: 30px;
 }
 
-/* Estiliza o campo de pesquisa */
 .consulta input {
     padding: 12px;
     width: 250px;
@@ -137,7 +346,6 @@ h1 {
     border-radius: 6px;
 }
 
-/* Estiliza os botões */
 button {
     background-color: #EA580C;
     color: #FFFFFF;
@@ -148,19 +356,16 @@ button {
     transition: background-color 0.3s ease;
 }
 
-/* Altera a cor do botão quando o mouse passa sobre ele */
 button:hover {
     background-color: #C2410C;
 }
 
-/* Organiza os cards em uma grade responsiva */
 #lista-produtos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 25px;
 }
 
-/* Define a aparência dos cards */
 .product-card {
     background-color: #FFFFFF;
     border-radius: 12px;
@@ -171,13 +376,11 @@ button:hover {
     flex-direction: column;
 }
 
-/* Cria um efeito de elevação ao passar o mouse sobre o card */
 .product-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
-/* Define o tamanho e o comportamento das imagens */
 .product-image {
     width: 100%;
     height: 200px;
@@ -185,12 +388,10 @@ button:hover {
     transition: transform 0.3s ease;
 }
 
-/* Amplia suavemente a imagem ao passar o mouse sobre o card */
 .product-card:hover .product-image {
     transform: scale(1.05);
 }
 
-/* Organiza as informações dentro dos cards */
 .product-info {
     padding: 20px;
     text-align: center;
@@ -199,7 +400,6 @@ button:hover {
     flex: 1;
 }
 
-/* Estiliza o nome do produto */
 .product-title {
     font-size: 1.2rem;
     color: #0F172A;
@@ -208,7 +408,6 @@ button:hover {
     line-height: 1.4;
 }
 
-/* Estiliza a descrição do produto */
 .product-description {
     font-size: 0.9rem;
     color: #64748B;
@@ -217,7 +416,6 @@ button:hover {
     margin-bottom: 15px;
 }
 
-/* Destaca o preço do produto */
 .product-price {
     font-size: 1.3rem;
     color: #164E63;
@@ -226,59 +424,45 @@ button:hover {
     margin-top: auto;
 }
 
-/* Organiza a área da consulta individual */
 #resultado-consulta {
     max-width: 350px;
     margin: 0 auto 30px;
 }
 
-/* Estiliza mensagens de carregamento e erros */
 .mensagem {
     text-align: center;
     color: #555;
     margin: 20px 0;
 }
 
-/* Adapta a área de consulta para telas pequenas */
-@media (max-width: 500px) {
-
-    .consulta {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-
-    .consulta input {
-        width: 100%;
-        box-sizing: border-box;
-        font-size: 16px;
-    }
-
-    .consulta button {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 14px;
-    }
-
+/* Rodapé */
+.site-footer {
+    margin: 32px -20px -20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
 }
 
-/* Adapta o grid de produtos para tablets */
-@media (max-width: 768px) {
-    #lista-produtos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
-    }
+.footer-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    text-align: center;
 }
 
-/* Adapta o grid de produtos para celulares */
-@media (max-width: 500px) {
-    #lista-produtos {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 15px;
-    }
+.footer-content p {
+    margin: 0;
+    color: var(--cor-branco);
+    font-size: 0.9rem;
+    line-height: 1.5;
 }
 
-/* Ajusta os espaçamentos e títulos para tablets */
+/* Ajustes para tablets */
 @media (max-width: 768px) {
     body {
         padding: 15px;
@@ -297,6 +481,37 @@ button:hover {
         gap: 16px;
     }
 
+    .hero-carousel {
+        margin-bottom: 28px;
+    }
+
+    .carousel-slides {
+        min-height: 310px;
+    }
+
+    .carousel-slide {
+        padding: 34px 68px 62px 40px;
+    }
+
+    .carousel-art {
+        flex-basis: 210px;
+        width: 210px;
+    }
+
+    .carousel-art::before {
+        width: 190px;
+        height: 190px;
+    }
+
+    .carousel-art::after {
+        width: 150px;
+        height: 150px;
+    }
+
+    .carousel-controls {
+        right: 18px;
+    }
+
     h1 {
         font-size: 1.8rem;
         margin-bottom: 25px;
@@ -305,9 +520,31 @@ button:hover {
     h2 {
         font-size: 1.4rem;
     }
+
+    #lista-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+
+    .site-footer {
+        margin: 28px -15px -15px;
+    }
+
+    .footer-content {
+        min-height: 72px;
+        padding: 16px 20px;
+    }
 }
 
-/* Ajusta os espaçamentos e títulos para celulares */
+/* Ajustes para celulares */
 @media (max-width: 500px) {
     body {
         padding: 12px;
@@ -341,6 +578,76 @@ button:hover {
         order: 2;
     }
 
+    .hero-carousel {
+        margin-bottom: 24px;
+    }
+
+    .carousel-slides {
+        min-height: 390px;
+    }
+
+    .carousel-slide {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 26px 22px 76px;
+    }
+
+    .carousel-copy {
+        max-width: 100%;
+    }
+
+    .carousel-copy h2 {
+        font-size: 1.8rem;
+    }
+
+    .carousel-copy > p:not(.carousel-eyebrow) {
+        font-size: 0.92rem;
+    }
+
+    .carousel-art {
+        position: absolute;
+        right: -18px;
+        bottom: 42px;
+        width: 135px;
+        height: 135px;
+        opacity: 0.24;
+    }
+
+    .carousel-art::before {
+        width: 125px;
+        height: 125px;
+    }
+
+    .carousel-art::after {
+        width: 100px;
+        height: 100px;
+    }
+
+    .carousel-art-card {
+        width: 82px;
+        height: 82px;
+        border-radius: 22px;
+        font-size: 3.3rem;
+    }
+
+    .carousel-badge,
+    .carousel-art-tag {
+        display: none;
+    }
+
+    .carousel-controls {
+        right: 14px;
+        bottom: 14px;
+        gap: 6px;
+    }
+
+    .carousel-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
     h1 {
         font-size: 1.5rem;
         margin-bottom: 20px;
@@ -351,27 +658,33 @@ button:hover {
     }
 
     .consulta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
         margin-bottom: 20px;
+    }
+
+    .consulta input {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .consulta button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+    }
+
+    #lista-produtos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
     }
 
     #resultado-consulta {
         margin-bottom: 20px;
     }
-}
 
-/* Adapta os cards e imagens para tablets */
-@media (max-width: 768px) {
-    .product-image {
-        height: 180px;
-    }
-
-    .product-info {
-        padding: 15px;
-    }
-}
-
-/* Adapta os cards e imagens para celulares */
-@media (max-width: 500px) {
     .product-image {
         height: 160px;
     }
@@ -400,51 +713,7 @@ button:hover {
         box-sizing: border-box;
         padding: 14px;
     }
-}
 
-/* Estiliza o rodapé */
-.site-footer {
-    margin: 32px -20px -20px;
-    background-color: var(--cor-primaria);
-    color: var(--cor-branco);
-}
-
-/* Centraliza o conteúdo do rodapé */
-.footer-content {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 1400px;
-    min-height: 76px;
-    margin: 0 auto;
-    padding: 18px 24px;
-    text-align: center;
-}
-
-/* Estiliza o texto do rodapé */
-.footer-content p {
-    margin: 0;
-    color: var(--cor-branco);
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-/* Ajusta o rodapé para tablets */
-@media (max-width: 768px) {
-    .site-footer {
-        margin: 28px -15px -15px;
-    }
-
-    .footer-content {
-        min-height: 72px;
-        padding: 16px 20px;
-    }
-}
-
-/* Ajusta o rodapé para celulares */
-@media (max-width: 500px) {
     .site-footer {
         margin: 24px -12px -12px;
     }
@@ -456,5 +725,17 @@ button:hover {
 
     .footer-content p {
         font-size: 0.82rem;
+    }
+}
+
+/* Respeita a preferência do visitante por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

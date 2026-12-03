@@ -1,4 +1,3 @@
-
 /*
     URL principal da API.
     Essa URL permite buscar os produtos disponíveis.
@@ -67,97 +66,64 @@ function criarCard(produto, individual = false) {
 // ==================================================
 
 /*
-    async permite utilizar await dentro da função.
-    Essa função será responsável por buscar os produtos
-    e mostrar os resultados na página.
+    Busca os produtos na API e mostra os cards na página.
 */
 async function carregaProdutos() {
 
-    // Localiza a área onde os cards serão exibidos
     const container = document.getElementById("lista-produtos");
 
-    // Exibe uma mensagem enquanto os produtos são carregados
     container.innerHTML = '<p class="mensagem">Carregando produtos...</p>';
 
     try {
 
-        /*
-            fetch realiza uma requisição HTTP para a API.
-            O parâmetro limit=20 determina que serão buscados
-            somente 20 produtos.
-        */
         const resposta = await fetch(`${API_URL}?limit=${LIMITE_PRODUTOS}`);
 
-        // Verifica se a requisição foi realizada corretamente
         if (!resposta.ok) {
             throw new Error("Erro ao buscar os produtos.");
         }
 
-        /*
-            Converte a resposta da API para o formato JSON.
-            Assim conseguimos acessar os dados utilizando JavaScript.
-        */
         const dados = await resposta.json();
 
-        /*
-            Verifica se a API retornou uma lista
-            de produtos válida.
-        */
         if (!Array.isArray(dados?.products)) {
-
             throw new Error("Formato de dados inválido.");
+        }
 
-        }    
-
-        /*
-            Gera o HTML de todos os produtos
-            e insere os cards no container de uma única vez.
-        */
         container.innerHTML = dados.products.map(produto => {
-
             return criarCard(produto);
-
         }).join("");
 
     } catch (erro) {
 
-        // Exibe uma mensagem caso aconteça algum problema
         container.innerHTML = `
             <p class="mensagem">
                 Não foi possível carregar os produtos.
             </p>
         `;
 
-        // Mostra o erro no console do navegador
         console.error(erro);
 
     }
 }
-
 
 // ==================================================
 // FUNÇÃO PARA CONSULTAR UM PRODUTO PELO ID
 // ==================================================
 
 /*
-    Essa função permite buscar um produto específico.
-    Ela utiliza o ID digitado pelo usuário para consultar
-    diretamente o endereço /products/{id} da API.
+    Consulta um produto usando o ID digitado pelo usuário.
 */
 async function consultaProduto() {
 
-    // Captura o campo onde o usuário digita o ID
     const campoId = document.getElementById("produto-id");
-
-    // Captura a área onde o resultado será exibido
     const resultado = document.getElementById("resultado-consulta");
-
-    // Obtém o valor digitado pelo usuário
     const id = campoId.value.trim();
 
-    // Verifica se o ID está dentro do intervalo permitido
-if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInteger(Number(id))) {
-
+    if (
+        id === "" ||
+        Number(id) < 1 ||
+        Number(id) > LIMITE_PRODUTOS ||
+        !Number.isInteger(Number(id))
+    ) {
         resultado.innerHTML = `
             <p class="mensagem">
                 Digite um ID válido entre 1 e ${LIMITE_PRODUTOS}.
@@ -167,94 +133,204 @@ if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInt
         return;
     }
 
-    // Mostra uma mensagem enquanto a consulta é realizada
     resultado.innerHTML = `
         <p class="mensagem">Buscando produto...</p>
     `;
 
     try {
 
-        /*
-            Busca um produto específico utilizando seu ID.
-            Exemplo: /products/1 retorna o produto de ID 1.
-        */
         const resposta = await fetch(`${API_URL}/${id}`);
 
-        // Verifica se o produto não existe na API
         if (resposta.status === 404) {
             throw new Error("Produto não encontrado.");
         }
 
-        // Verifica outros erros na requisição
         if (!resposta.ok) {
             throw new Error("Erro ao consultar a API.");
         }
 
-        // Converte os dados recebidos para JSON
         const produto = await resposta.json();
 
-        // Cria o card da consulta individual
         resultado.innerHTML = criarCard(produto, true);
 
     } catch (erro) {
 
-        // Define uma mensagem de acordo com o erro ocorrido
         let mensagem = "Não foi possível consultar o produto. Tente novamente.";
 
         if (erro.message === "Produto não encontrado.") {
-
             mensagem = "Produto não encontrado. Verifique o ID.";
-
         }
 
-        // Exibe a mensagem de erro ao usuário
         resultado.innerHTML = `
             <p class="mensagem">
                 ${mensagem}
             </p>
         `;
 
-        // Exibe detalhes do erro no console
         console.error(erro);
 
     }
 
 }
 
-
 // ==================================================
-// EVENTOS DOS BOTÕES
+// CARROSSEL DE DESTAQUES
 // ==================================================
 
-/*
-    addEventListener identifica quando o usuário clica
-    no botão de consulta e executa a função correspondente.
-*/
-document.getElementById("btn-consultar").addEventListener("click", consultaProduto);
+const carrossel = document.querySelector(".hero-carousel");
 
-/*
-    Permite consultar um produto pressionando
-    a tecla Enter no campo de ID.
-*/
-document.getElementById("produto-id").addEventListener("keydown", function(evento) {
+if (carrossel) {
 
-    if (evento.key === "Enter") {
+    const slides = Array.from(
+        carrossel.querySelectorAll(".carousel-slide")
+    );
 
-        evento.preventDefault();
+    const indicadores = Array.from(
+        carrossel.querySelectorAll("[data-carousel-indicator]")
+    );
 
-        consultaProduto();
+    const botaoAnterior = carrossel.querySelector(
+        '[data-carousel-direction="previous"]'
+    );
+
+    const botaoProximo = carrossel.querySelector(
+        '[data-carousel-direction="next"]'
+    );
+
+    const prefereMovimentoReduzido = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let indiceAtivo = slides.findIndex(slide => {
+        return slide.classList.contains("is-active");
+    });
+
+    let temporizadorCarrossel = null;
+
+    if (indiceAtivo < 0) {
+        indiceAtivo = 0;
+    }
+
+    function mostrarSlide(indice) {
+
+        indiceAtivo = (indice + slides.length) % slides.length;
+
+        slides.forEach((slide, posicao) => {
+            const estaAtivo = posicao === indiceAtivo;
+
+            slide.classList.toggle("is-active", estaAtivo);
+            slide.setAttribute("aria-hidden", String(!estaAtivo));
+        });
+
+        indicadores.forEach((indicador, posicao) => {
+            indicador.setAttribute(
+                "aria-current",
+                String(posicao === indiceAtivo)
+            );
+        });
 
     }
 
-});
+    function pausarCarrossel() {
 
+        if (temporizadorCarrossel !== null) {
+            window.clearInterval(temporizadorCarrossel);
+            temporizadorCarrossel = null;
+        }
+
+    }
+
+    function iniciarCarrossel() {
+
+        pausarCarrossel();
+
+        const carrosselEstaEmUso =
+            carrossel.matches(":hover") ||
+            carrossel.contains(document.activeElement);
+
+        if (
+            slides.length < 2 ||
+            prefereMovimentoReduzido.matches ||
+            document.hidden ||
+            carrosselEstaEmUso
+        ) {
+            return;
+        }
+
+        temporizadorCarrossel = window.setInterval(() => {
+            mostrarSlide(indiceAtivo + 1);
+        }, 5000);
+
+    }
+
+    function mudarSlide(indicacao) {
+        mostrarSlide(indiceAtivo + indicacao);
+        iniciarCarrossel();
+    }
+
+    if (botaoAnterior) {
+        botaoAnterior.addEventListener("click", () => {
+            mudarSlide(-1);
+        });
+    }
+
+    if (botaoProximo) {
+        botaoProximo.addEventListener("click", () => {
+            mudarSlide(1);
+        });
+    }
+
+    indicadores.forEach((indicador, posicao) => {
+        indicador.addEventListener("click", () => {
+            mostrarSlide(posicao);
+            iniciarCarrossel();
+        });
+    });
+
+    carrossel.addEventListener("mouseenter", pausarCarrossel);
+    carrossel.addEventListener("mouseleave", iniciarCarrossel);
+    carrossel.addEventListener("focusin", pausarCarrossel);
+
+    carrossel.addEventListener("focusout", evento => {
+        if (!carrossel.contains(evento.relatedTarget)) {
+            iniciarCarrossel();
+        }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            pausarCarrossel();
+        } else {
+            iniciarCarrossel();
+        }
+    });
+
+    mostrarSlide(indiceAtivo);
+    iniciarCarrossel();
+
+}
+
+// ==================================================
+// EVENTOS DOS BOTÕES DE CONSULTA
+// ==================================================
+
+document
+    .getElementById("btn-consultar")
+    .addEventListener("click", consultaProduto);
+
+document
+    .getElementById("produto-id")
+    .addEventListener("keydown", evento => {
+
+        if (evento.key === "Enter") {
+            evento.preventDefault();
+            consultaProduto();
+        }
+
+    });
 
 // ==================================================
 // INICIALIZAÇÃO DO PROJETO
 // ==================================================
 
-/*
-    Executa a função de carregamento assim que
-    o JavaScript chega ao final do arquivo.
-*/
 carregaProdutos();

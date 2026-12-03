@@ -2,39 +2,28 @@
 <html lang="pt-br">
 
 <head>
-    <!-- Define a codificação para aceitar acentos e caracteres especiais -->
     <meta charset="UTF-8">
-
-    <!-- Faz a página se adaptar a diferentes tamanhos de tela -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Define o título que aparece na aba do navegador -->
     <title>Catálogo de Produtos</title>
-
-    <!-- Conecta o arquivo CSS responsável pela aparência da página -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <!-- Estrutura do cabeçalho -->
     <header class="site-header" id="topo">
         <div class="header-content">
 
-            <!-- Logo da loja -->
             <a class="store-logo" href="#topo" aria-label="E-commerce, início">
                 <span class="store-logo-mark" aria-hidden="true">E</span>
                 <span class="store-logo-name">E-commerce</span>
             </a>
 
-            <!-- Menu de navegação -->
             <nav class="main-nav" aria-label="Navegação principal">
                 <a href="#topo">Início</a>
                 <a href="#consulta">Consultar produto</a>
                 <a href="#produtos">Produtos</a>
             </nav>
 
-            <!-- Ícone do carrinho -->
             <button class="cart-button" type="button" aria-label="Carrinho de compras">
                 <svg
                     width="24"
@@ -53,16 +42,107 @@
         </div>
     </header>
 
-    <!-- Container principal que organiza o conteúdo da página -->
+    <!-- Carrossel de destaques -->
+    <section class="hero-carousel" aria-label="Destaques da loja">
+        <div class="carousel-slides" aria-live="polite">
+
+            <article class="carousel-slide is-active" aria-label="Destaque 1 de 3" aria-hidden="false">
+                <div class="carousel-copy">
+                    <p class="carousel-eyebrow">Destaques da loja</p>
+                    <h2>Encontre seus próximos favoritos</h2>
+                    <p>Explore o catálogo e descubra produtos para o seu dia a dia.</p>
+                    <a class="carousel-cta" href="#produtos">Ver produtos</a>
+                </div>
+
+                <div class="carousel-art" aria-hidden="true">
+                    <span class="carousel-art-card">E</span>
+                    <span class="carousel-badge">Novidades</span>
+                    <span class="carousel-art-tag">Para você</span>
+                </div>
+            </article>
+
+            <article class="carousel-slide" aria-label="Destaque 2 de 3" aria-hidden="true">
+                <div class="carousel-copy">
+                    <p class="carousel-eyebrow">Explore o catálogo</p>
+                    <h2>Uma nova escolha para sua rotina</h2>
+                    <p>Navegue pelos produtos disponíveis e encontre algo que combine com você.</p>
+                    <a class="carousel-cta" href="#produtos">Conhecer produtos</a>
+                </div>
+
+                <div class="carousel-art" aria-hidden="true">
+                    <span class="carousel-art-card">E</span>
+                    <span class="carousel-badge">Destaques</span>
+                    <span class="carousel-art-tag">Descubra</span>
+                </div>
+            </article>
+
+            <article class="carousel-slide" aria-label="Destaque 3 de 3" aria-hidden="true">
+                <div class="carousel-copy">
+                    <p class="carousel-eyebrow">E-commerce</p>
+                    <h2>Seu próximo favorito pode estar aqui</h2>
+                    <p>Confira o catálogo e veja os produtos selecionados para você.</p>
+                    <a class="carousel-cta" href="#produtos">Explorar catálogo</a>
+                </div>
+
+                <div class="carousel-art" aria-hidden="true">
+                    <span class="carousel-art-card">E</span>
+                    <span class="carousel-badge">Catálogo</span>
+                    <span class="carousel-art-tag">Encontre</span>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="carousel-controls" aria-label="Controles do carrossel">
+            <button
+                class="carousel-arrow"
+                type="button"
+                data-carousel-direction="previous"
+                aria-label="Destaque anterior"
+            >
+                &lsaquo;
+            </button>
+
+            <div class="carousel-indicators" role="group" aria-label="Selecionar destaque">
+                <button
+                    class="carousel-indicator"
+                    type="button"
+                    data-carousel-indicator="0"
+                    aria-label="Mostrar destaque 1"
+                    aria-current="true"
+                ></button>
+                <button
+                    class="carousel-indicator"
+                    type="button"
+                    data-carousel-indicator="1"
+                    aria-label="Mostrar destaque 2"
+                    aria-current="false"
+                ></button>
+                <button
+                    class="carousel-indicator"
+                    type="button"
+                    data-carousel-indicator="2"
+                    aria-label="Mostrar destaque 3"
+                    aria-current="false"
+                ></button>
+            </div>
+
+            <button
+                class="carousel-arrow"
+                type="button"
+                data-carousel-direction="next"
+                aria-label="Próximo destaque"
+            >
+                &rsaquo;
+            </button>
+        </div>
+    </section>
+
     <div class="container">
 
-        <!-- Título principal da página -->
         <h1>Catálogo de Produtos</h1>
 
-        <!-- Área destinada à consulta individual de produtos -->
         <div class="consulta" id="consulta">
-
-            <!-- Campo onde o usuário digita o ID do produto -->
             <input
                 type="number"
                 id="produto-id"
@@ -70,36 +150,27 @@
                 min="1"
             >
 
-            <!-- Botão que executa a consulta do produto -->
             <button id="btn-consultar">
                 Consultar Produto
             </button>
-
         </div>
 
-        <!-- Área onde será exibido o resultado da consulta individual -->
         <div id="resultado-consulta"></div>
 
-        <!-- Subtítulo da lista de produtos -->
         <h2 id="produtos">Todos os Produtos</h2>
 
-        <!-- Área onde o JavaScript vai inserir os cards dos produtos -->
         <div id="lista-produtos">
-
             <!-- Os cards serão criados dinamicamente pelo JavaScript -->
-
         </div>
 
     </div>
 
-    <!-- Rodapé do site -->
     <footer class="site-footer">
         <div class="footer-content">
             <p>&copy; 2026 E-commerce. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- Conecta o arquivo JavaScript responsável pelas funcionalidades -->
     <script src="script.js"></script>
 
 </body>
