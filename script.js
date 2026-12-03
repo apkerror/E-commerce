@@ -43,7 +43,8 @@ function adicionarAoCarrinho(produto) {
 
     }
 
-    console.log("Carrinho atualizado:", carrinho);
+    // Atualiza a interface do carrinho
+    renderizarCarrinho();
 }
 
 // ==================================================
@@ -171,6 +172,44 @@ async function carregaProdutos() {
                     if (produto) {
                         adicionarAoCarrinho(produto);
                     }
+
+                    /* Atualiza a exibição dos produtos no carrinho */
+function renderizarCarrinho() {
+
+    const listaCarrinho = document.getElementById("lista-carrinho");
+
+    // Exibe uma mensagem caso o carrinho esteja vazio
+    if (carrinho.length === 0) {
+        listaCarrinho.innerHTML = `
+            <p>Seu carrinho está vazio.</p>
+        `;
+        return;
+    }
+
+    // Cria a estrutura HTML dos produtos adicionados
+    listaCarrinho.innerHTML = carrinho.map(produto => {
+
+        return `
+            <div class="item-carrinho">
+
+                <img
+                    src="${produto.thumbnail}"
+                    alt="${produto.title}"
+                    class="imagem-carrinho"
+                    width="80"
+                >
+
+                <div class="info-carrinho">
+                    <h3>${produto.title}</h3>
+                    <p>Preço unitário: R$ ${produto.price.toFixed(2)}</p>
+                    <p>Quantidade: ${produto.quantidade}</p>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
 
             });
 
