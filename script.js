@@ -11,6 +11,41 @@ const API_URL = "https://dummyjson.com/products";
 */
 const LIMITE_PRODUTOS = 20;
 
+/*
+    Armazena os produtos adicionados ao carrinho.
+    Inicialmente, o carrinho está vazio.
+*/
+const carrinho = [];
+
+/* Adiciona um produto ao carrinho de compras */
+function adicionarAoCarrinho(produto) {
+
+    // Verifica se o produto já existe no carrinho
+    const produtoExistente = carrinho.find(
+        item => item.id === produto.id
+    );
+
+    if (produtoExistente) {
+
+        // Aumenta a quantidade do produto existente
+        produtoExistente.quantidade++;
+
+    } else {
+
+        // Adiciona um novo produto ao carrinho
+        carrinho.push({
+            id: produto.id,
+            title: produto.title,
+            price: produto.price,
+            thumbnail: produto.thumbnail,
+            quantidade: 1
+        });
+
+    }
+
+    console.log("Carrinho atualizado:", carrinho);
+}
+
 // ==================================================
 // FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
 // ==================================================
@@ -50,7 +85,7 @@ function criarCard(produto, individual = false) {
                         ID: ${produto.id}
                     </p>
                 ` : `
-                    <button class="btn-buy">
+                    <button class="btn-buy" data-id="${produto.id}">
                         Comprar agora
                     </button>
                 `}
@@ -118,6 +153,28 @@ async function carregaProdutos() {
             return criarCard(produto);
 
         }).join("");
+
+            /* Configura os botões de compra dos produtos */
+            container.querySelectorAll(".btn-buy").forEach(botao => {
+
+                botao.addEventListener("click", function() {
+
+                    // Identifica o ID do produto selecionado
+                    const id = Number(botao.dataset.id);
+
+                    // Busca o produto na lista carregada pela API
+                    const produto = dados.products.find(
+                        item => item.id === id
+                    );
+
+                    // Adiciona o produto encontrado ao carrinho
+                    if (produto) {
+                        adicionarAoCarrinho(produto);
+                    }
+
+            });
+
+        });
 
     } catch (erro) {
 
