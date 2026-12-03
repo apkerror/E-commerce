@@ -401,3 +401,60 @@ button:hover {
         padding: 14px;
     }
 }
+
+/* Estiliza o rodapé */
+.site-footer {
+    margin: 32px -20px -20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+/* Centraliza o conteúdo do rodapé */
+.footer-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    text-align: center;
+}
+
+/* Estiliza o texto do rodapé */
+.footer-content p {
+    margin: 0;
+    color: var(--cor-branco);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Ajusta o rodapé para tablets */
+@media (max-width: 768px) {
+    .site-footer {
+        margin: 28px -15px -15px;
+    }
+
+    .footer-content {
+        min-height: 72px;
+        padding: 16px 20px;
+    }
+}
+
+/* Ajusta o rodapé para celulares */
+@media (max-width: 500px) {
+    .site-footer {
+        margin: 24px -12px -12px;
+    }
+
+    .footer-content {
+        min-height: 68px;
+        padding: 16px 14px;
+    }
+
+    .footer-content p {
+        font-size: 0.82rem;
+    }
+}
