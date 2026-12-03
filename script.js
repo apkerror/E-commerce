@@ -47,6 +47,29 @@ function adicionarAoCarrinho(produto) {
     renderizarCarrinho();
 }
 
+/* Altera a quantidade de um produto no carrinho */
+function alterarQuantidade(id, valor) {
+
+    // Localiza o produto no carrinho
+    const produto = carrinho.find(item => item.id === id);
+
+    // Verifica se o produto existe
+    if (!produto) {
+        return;
+    }
+
+    // Impede que a quantidade seja menor que 1
+    if (produto.quantidade + valor < 1) {
+        return;
+    }
+
+    // Atualiza a quantidade do produto
+    produto.quantidade += valor;
+
+    // Atualiza a interface do carrinho
+    renderizarCarrinho();
+}
+
 // ==================================================
 // FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
 // ==================================================
@@ -173,8 +196,10 @@ async function carregaProdutos() {
                         adicionarAoCarrinho(produto);
                     }
 
+
+
                     /* Atualiza a exibição dos produtos no carrinho */
-function renderizarCarrinho() {
+                    function renderizarCarrinho() {
 
     const listaCarrinho = document.getElementById("lista-carrinho");
 
@@ -189,24 +214,37 @@ function renderizarCarrinho() {
     // Cria a estrutura HTML dos produtos adicionados
     listaCarrinho.innerHTML = carrinho.map(produto => {
 
-        return `
-            <div class="item-carrinho">
+            return `
+                <div class="item-carrinho">
 
-                <img
-                    src="${produto.thumbnail}"
-                    alt="${produto.title}"
-                    class="imagem-carrinho"
-                    width="80"
-                >
+                    <img
+                        src="${produto.thumbnail}"
+                        alt="${produto.title}"
+                        class="imagem-carrinho"
+                        width="80"
+                    >
 
-                <div class="info-carrinho">
-                    <h3>${produto.title}</h3>
-                    <p>Preço unitário: R$ ${produto.price.toFixed(2)}</p>
-                    <p>Quantidade: ${produto.quantidade}</p>
+                    <div class="info-carrinho">
+                        <h3>${produto.title}</h3>
+                        <p>Preço unitário: R$ ${produto.price.toFixed(2)}</p>
+                        <!-- Controle de quantidade do produto -->
+                        <div class="controle-quantidade">
+
+                            <button onclick="alterarQuantidade(${produto.id}, -1)">
+                                -
+                            </button>
+
+                            <span>${produto.quantidade}</span>
+
+                            <button onclick="alterarQuantidade(${produto.id}, 1)">
+                                +
+                            </button>
+
+                        </div>
+                    </div>
+
                 </div>
-
-            </div>
-        `;
+            `;
 
     }).join("");
 }
