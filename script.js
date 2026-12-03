@@ -5,10 +5,14 @@
 const API_URL = "https://dummyjson.com/products";
 
 /*
-    Define a quantidade máxima de produtos
-    disponíveis no catálogo.
+    Define a quantidade máxima de produtos disponíveis no catálogo.
 */
 const LIMITE_PRODUTOS = 20;
+
+/*
+    Guarda os produtos recebidos da API para permitir a busca.
+*/
+let produtosDisponiveis = [];
 
 // ==================================================
 // FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
@@ -62,6 +66,33 @@ function criarCard(produto, individual = false) {
 }
 
 // ==================================================
+// FUNÇÃO PARA EXIBIR PRODUTOS
+// ==================================================
+
+/*
+    Mostra os cards recebidos ou uma mensagem
+    quando nenhum produto corresponde à busca.
+*/
+function exibirProdutos(produtos) {
+
+    const container = document.getElementById("lista-produtos");
+
+    if (produtos.length === 0) {
+        container.innerHTML = `
+            <p class="mensagem">
+                Nenhum produto encontrado.
+            </p>
+        `;
+        return;
+    }
+
+    container.innerHTML = produtos.map(produto => {
+        return criarCard(produto);
+    }).join("");
+
+}
+
+// ==================================================
 // FUNÇÃO PARA CARREGAR OS PRODUTOS
 // ==================================================
 
@@ -88,11 +119,12 @@ async function carregaProdutos() {
             throw new Error("Formato de dados inválido.");
         }
 
-        container.innerHTML = dados.products.map(produto => {
-            return criarCard(produto);
-        }).join("");
+        produtosDisponiveis = dados.products.slice(0, LIMITE_PRODUTOS);
+        exibirProdutos(produtosDisponiveis);
 
     } catch (erro) {
+
+        produtosDisponiveis = [];
 
         container.innerHTML = `
             <p class="mensagem">
@@ -104,6 +136,54 @@ async function carregaProdutos() {
 
     }
 }
+
+// ==================================================
+// BUSCA DE PRODUTOS
+// ==================================================
+
+/*
+    Filtra os produtos pelo nome ou pela descrição.
+    Se o campo estiver vazio, mostra novamente todos.
+*/
+function buscarProdutos() {
+
+    const campoBusca = document.getElementById("campo-busca-produtos");
+    const termoBusca = campoBusca.value.trim().toLocaleLowerCase("pt-BR");
+
+    if (termoBusca === "") {
+        exibirProdutos(produtosDisponiveis);
+        return;
+    }
+
+    const produtosFiltrados = produtosDisponiveis.filter(produto => {
+        const textoProduto = `
+            ${produto.title}
+            ${produto.description}
+        `.toLocaleLowerCase("pt-BR");
+
+        return textoProduto.includes(termoBusca);
+    });
+
+    exibirProdutos(produtosFiltrados);
+
+}
+
+const botaoBuscar = document.getElementById("btn-buscar-produtos");
+const campoBuscaProdutos = document.getElementById("campo-busca-produtos");
+
+botaoBuscar.addEventListener("click", buscarProdutos);
+
+/*
+    Também executa a busca quando a pessoa pressiona Enter.
+*/
+campoBuscaProdutos.addEventListener("keydown", evento => {
+
+    if (evento.key === "Enter") {
+        evento.preventDefault();
+        buscarProdutos();
+    }
+
+});
 
 // ==================================================
 // FUNÇÃO PARA CONSULTAR UM PRODUTO PELO ID
@@ -311,7 +391,7 @@ if (carrossel) {
 }
 
 // ==================================================
-// EVENTOS DOS BOTÕES DE CONSULTA
+// EVENTOS DA CONSULTA POR ID
 // ==================================================
 
 document
