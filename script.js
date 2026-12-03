@@ -70,6 +70,61 @@ function alterarQuantidade(id, valor) {
     renderizarCarrinho();
 }
 
+/* Atualiza a exibição dos produtos no carrinho */
+function renderizarCarrinho() {
+
+    const listaCarrinho = document.getElementById("lista-carrinho");
+
+    // Exibe uma mensagem caso o carrinho esteja vazio
+    if (carrinho.length === 0) {
+        listaCarrinho.innerHTML = `
+            <p>Seu carrinho está vazio.</p>
+        `;
+        return;
+    }
+
+    // Cria a estrutura HTML dos produtos adicionados
+    listaCarrinho.innerHTML = carrinho.map(produto => {
+
+        return `
+            <div class="item-carrinho">
+
+                <img
+                    src="${produto.thumbnail}"
+                    alt="${produto.title}"
+                    class="imagem-carrinho"
+                    width="80"
+                >
+
+                <div class="info-carrinho">
+
+                    <h3>${produto.title}</h3>
+
+                    <p>Preço unitário: R$ ${produto.price.toFixed(2)}</p>
+
+                    <!-- Controle de quantidade do produto -->
+                    <div class="controle-quantidade">
+
+                        <button onclick="alterarQuantidade(${produto.id}, -1)">
+                            -
+                        </button>
+
+                        <span>${produto.quantidade}</span>
+
+                        <button onclick="alterarQuantidade(${produto.id}, 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
 // ==================================================
 // FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
 // ==================================================
@@ -195,59 +250,6 @@ async function carregaProdutos() {
                     if (produto) {
                         adicionarAoCarrinho(produto);
                     }
-
-
-
-                    /* Atualiza a exibição dos produtos no carrinho */
-                    function renderizarCarrinho() {
-
-    const listaCarrinho = document.getElementById("lista-carrinho");
-
-    // Exibe uma mensagem caso o carrinho esteja vazio
-    if (carrinho.length === 0) {
-        listaCarrinho.innerHTML = `
-            <p>Seu carrinho está vazio.</p>
-        `;
-        return;
-    }
-
-    // Cria a estrutura HTML dos produtos adicionados
-    listaCarrinho.innerHTML = carrinho.map(produto => {
-
-            return `
-                <div class="item-carrinho">
-
-                    <img
-                        src="${produto.thumbnail}"
-                        alt="${produto.title}"
-                        class="imagem-carrinho"
-                        width="80"
-                    >
-
-                    <div class="info-carrinho">
-                        <h3>${produto.title}</h3>
-                        <p>Preço unitário: R$ ${produto.price.toFixed(2)}</p>
-                        <!-- Controle de quantidade do produto -->
-                        <div class="controle-quantidade">
-
-                            <button onclick="alterarQuantidade(${produto.id}, -1)">
-                                -
-                            </button>
-
-                            <span>${produto.quantidade}</span>
-
-                            <button onclick="alterarQuantidade(${produto.id}, 1)">
-                                +
-                            </button>
-
-                        </div>
-                    </div>
-
-                </div>
-            `;
-
-    }).join("");
-}
 
             });
 
