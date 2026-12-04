@@ -1766,3 +1766,78 @@ button.category-filter[aria-pressed="true"]:hover {
 
 }
 
+
+/* ==================================================
+   IDENTIDADE VISUAL - VITRA
+   ================================================== */
+
+.store-logo {
+    gap: 12px;
+}
+
+.store-logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    transition: transform 0.3s ease;
+}
+
+.store-logo-mark svg {
+    display: block;
+}
+
+.store-logo:hover .store-logo-mark {
+    transform: rotate(-8deg);
+}
+
+.store-logo-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+/* Rodapé da marca */
+
+.footer-content {
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 20px;
+}
+
+.footer-brand {
+    text-align: center;
+}
+
+.footer-brand h2 {
+    color: var(--cor-branco);
+    font-size: 2rem;
+    letter-spacing: 6px;
+    margin: 0 0 8px;
+}
+
+.footer-brand p {
+    color: #CBD5E1;
+    font-size: 0.95rem;
+}
+
+/* Responsividade da marca */
+
+@media (max-width: 500px) {
+
+    .store-logo-name {
+        font-size: 1.3rem;
+        letter-spacing: 3px;
+    }
+
+    .store-logo-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .footer-brand h2 {
+        font-size: 1.6rem;
+    }
+
+}

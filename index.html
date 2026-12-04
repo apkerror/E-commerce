@@ -5,10 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Produtos</title>
+    <title>VITRA | Descubra novas possibilidades</title>
 
     <!-- Conecta o arquivo CSS responsável pela aparência da página -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
 </head>
 
 <body>
@@ -17,9 +19,26 @@
     <header class="site-header" id="topo">
         <div class="header-content">
 
-            <a class="store-logo" href="#topo" aria-label="E-commerce, início">
-                <span class="store-logo-mark" aria-hidden="true">E</span>
-                <span class="store-logo-name">E-commerce</span>
+            <!-- Logotipo da VITRA -->
+            <a class="store-logo" href="#topo" aria-label="VITRA, início">
+
+                <span class="store-logo-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 40 40" width="26" height="26">
+                        <path
+                            d="M8 8 L20 32 L32 8"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+
+                </span>
+
+                <span class="store-logo-name">VITRA</span>
+
             </a>
 
             <!-- Menu de navegação -->
@@ -298,7 +317,7 @@
     <div class="container">
 
         <!-- Título principal -->
-        <h1>Catálogo de Produtos</h1>
+        <h1>Conheça nossos produtos</h1>
 
         
 
@@ -377,14 +396,24 @@
 
     </div>
 
-    <!-- Rodapé do site -->
-    <footer class="site-footer">
+    
+    <!-- Rodapé da VITRA -->
+        <footer class="site-footer">
 
-        <div class="footer-content">
-            <p>&copy; 2026 E-commerce. Todos os direitos reservados.</p>
-        </div>
+            <div class="footer-content">
 
-    </footer>
+                <div class="footer-brand">
+                    <h2>VITRA</h2>
+                    <p>Descubra novas possibilidades.</p>
+                </div>
+
+                <p>
+                    &copy; 2026 VITRA. Todos os direitos reservados.
+                </p>
+
+            </div>
+
+        </footer>
 
     <!-- Lógica compartilhada do carrinho -->
     <script src="carrinho.js"></script>
