@@ -287,3 +287,21 @@ button:hover {
 .btn-voltar:hover {
     color: var(--cor-secundaria);
 }
+
+.btn-carrinho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-carrinho:hover {
+    background-color: #0E7490;
+}
