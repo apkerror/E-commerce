@@ -6,13 +6,17 @@
     --cor-branco: #FFFFFF;
     --cor-titulo: #0F172A;
     --cor-texto: #64748B;
+    --cor-borda: #D8E1E9;
 }
 
+/* Aparência geral */
 body {
     margin: 0;
     padding: 20px;
-    background-color: #F1F5F9;
+    background-color: var(--cor-fundo);
+    color: var(--cor-titulo);
     font-family: Arial, sans-serif;
+    line-height: 1.5;
 }
 
 /* Cabeçalho */
@@ -327,9 +331,11 @@ button.carousel-indicator[aria-current="true"] {
 }
 
 h1 {
+    margin: 26px 0 30px;
+    color: var(--cor-titulo);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.15;
     text-align: center;
-    color: #0F172A;
-    margin-bottom: 30px;
 }
 
 .consulta {
@@ -340,26 +346,84 @@ h1 {
 }
 
 .consulta input {
-    padding: 12px;
+    box-sizing: border-box;
     width: 250px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: var(--cor-branco);
+    color: var(--cor-titulo);
+    font: inherit;
+}
+
+.consulta input:focus {
+    border-color: var(--cor-primaria);
+    outline: 3px solid rgba(22, 78, 99, 0.16);
 }
 
 button {
-    background-color: #EA580C;
-    color: #FFFFFF;
     border: none;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
     padding: 12px 20px;
-    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 button:hover {
-    background-color: #C2410C;
+    background-color: var(--cor-hover);
 }
 
+.container > h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 34px 0 18px;
+    color: var(--cor-titulo);
+    font-size: 1.5rem;
+}
+
+.container > h2::before {
+    width: 5px;
+    height: 1.3em;
+    border-radius: 999px;
+    background-color: var(--cor-secundaria);
+    content: "";
+}
+
+/* Busca */
+.busca-produtos {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    padding: 8px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.busca-produtos input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+.busca-produtos input:focus {
+    border-color: var(--cor-primaria);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(22, 78, 99, 0.13);
+}
+
+.busca-produtos button {
+    min-width: 112px;
+}
+
+/* Cards dos produtos */
 #lista-produtos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -367,24 +431,26 @@ button:hover {
 }
 
 .product-card {
-    background-color: #FFFFFF;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
 }
 
 .product-image {
     width: 100%;
     height: 200px;
     object-fit: contain;
+    background-color: var(--cor-branco);
     transition: transform 0.3s ease;
 }
 
@@ -393,46 +459,50 @@ button:hover {
 }
 
 .product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 20px;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
 }
 
 .product-title {
-    font-size: 1.2rem;
-    color: #0F172A;
+    margin: 0 0 10px;
+    color: var(--cor-titulo);
+    font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 10px;
     line-height: 1.4;
 }
 
 .product-description {
-    font-size: 0.9rem;
-    color: #64748B;
     min-height: 48px;
+    margin: 0 0 15px;
+    color: var(--cor-texto);
+    font-size: 0.9rem;
     line-height: 1.6;
-    margin-bottom: 15px;
 }
 
 .product-price {
+    margin: auto 0 18px;
+    color: var(--cor-primaria);
     font-size: 1.3rem;
-    color: #164E63;
     font-weight: 700;
-    margin-bottom: 20px;
-    margin-top: auto;
 }
 
+.btn-buy {
+    width: 100%;
+}
+
+/* Resultado da consulta e mensagens */
 #resultado-consulta {
     max-width: 350px;
     margin: 0 auto 30px;
 }
 
 .mensagem {
-    text-align: center;
-    color: #555;
     margin: 20px 0;
+    color: var(--cor-texto);
+    text-align: center;
 }
 
 /* Rodapé */
@@ -513,12 +583,15 @@ button:hover {
     }
 
     h1 {
-        font-size: 1.8rem;
         margin-bottom: 25px;
     }
 
-    h2 {
-        font-size: 1.4rem;
+    .container > h2 {
+        font-size: 1.35rem;
+    }
+
+    .busca-produtos {
+        max-width: 100%;
     }
 
     #lista-produtos {
@@ -649,11 +722,11 @@ button:hover {
     }
 
     h1 {
-        font-size: 1.5rem;
-        margin-bottom: 20px;
+        margin: 20px 0;
     }
 
-    h2 {
+    .container > h2 {
+        margin: 26px 0 14px;
         font-size: 1.2rem;
     }
 
@@ -666,14 +739,23 @@ button:hover {
 
     .consulta input {
         width: 100%;
-        box-sizing: border-box;
         font-size: 16px;
     }
 
     .consulta button {
         width: 100%;
-        box-sizing: border-box;
         padding: 14px;
+    }
+
+    .busca-produtos {
+        padding: 10px;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .busca-produtos input,
+    .busca-produtos button {
+        width: 100%;
     }
 
     #lista-produtos {
@@ -709,8 +791,6 @@ button:hover {
     }
 
     .btn-buy {
-        width: 100%;
-        box-sizing: border-box;
         padding: 14px;
     }
 
