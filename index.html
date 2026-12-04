@@ -24,6 +24,20 @@
         <!-- Título principal da página -->
         <h1>Catálogo de Produtos</h1>
 
+        <!-- Navegação para a página do carrinho -->
+        <div class="navegacao-carrinho">
+
+            
+            <a href="carrinho.html" class="btn-carrinho">
+
+                🛒 Meu Carrinho
+
+                <!-- Contador de produtos adicionados -->
+                <span id="contador-carrinho" aria-live="polite">0</span>
+
+            </a>
+        </div>
+
         <!-- Área destinada à consulta individual de produtos -->
         <div class="consulta">
 
@@ -33,6 +47,8 @@
                 id="produto-id"
                 placeholder="Digite o ID do produto"
                 min="1"
+                max="20"
+                aria-label="ID do produto"
             >
 
             <!-- Botão que executa a consulta do produto pelo ID -->
@@ -44,6 +60,8 @@
 
         <!-- Área onde será exibido o resultado da consulta individual -->
         <div id="resultado-consulta"></div>
+
+        
 
         <!-- Subtítulo da lista de produtos -->
         <h2>Todos os Produtos</h2>
@@ -57,7 +75,10 @@
 
     </div>
 
-    <!-- Conecta o arquivo JavaScript responsável pelas funcionalidades -->
+    <!-- Lógica compartilhada do carrinho -->
+    <script src="carrinho.js"></script>
+
+    <!-- Lógica do catálogo de produtos -->
     <script src="script.js"></script>
 
 </body>
