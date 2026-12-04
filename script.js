@@ -90,8 +90,30 @@ function removerProduto(id) {
     renderizarCarrinho();
 }
 
-/* Atualiza a exibição dos produtos no carrinho */
+/* Calcula e atualiza o valor total do carrinho */
+function calcularTotal() {
+
+    // Calcula o valor considerando preço e quantidade
+    const total = carrinho.reduce((acumulador, produto) => {
+
+        return acumulador + (produto.price * produto.quantidade);
+
+    }, 0);
+
+    // Localiza o elemento responsável por exibir o total
+    const totalCarrinho = document.getElementById("total-carrinho");
+
+    // Formata o valor no padrão monetário brasileiro
+    totalCarrinho.textContent = total.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
 function renderizarCarrinho() {
+
+    // Atualiza o valor total da compra
+    calcularTotal();
 
     const listaCarrinho = document.getElementById("lista-carrinho");
 
