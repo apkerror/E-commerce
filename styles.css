@@ -270,3 +270,20 @@ button:hover {
         padding: 14px;
     }
 }
+
+/* Link para retornar ao catálogo */
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-primaria);
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+.btn-voltar:hover {
+    color: var(--cor-secundaria);
+}
