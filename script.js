@@ -384,6 +384,9 @@ async function carregaProdutos() {
         // Exibe os produtos no catálogo
         aplicarFiltrosProdutos();
 
+        // Carrega as imagens dos destaques
+        carregarImagensCarrossel();
+
     } catch (erro) {
 
         produtosDisponiveis = [];
@@ -761,6 +764,109 @@ if (carrossel) {
     iniciarCarrossel();
 
 }
+
+
+// ==================================================
+// IMAGENS DOS PRODUTOS NO CARROSSEL
+// ==================================================
+
+/*
+    Seleciona até três produtos de cada categoria
+    e adiciona suas imagens ao carrossel.
+*/
+
+function carregarImagensCarrossel() {
+
+    const destaques = document.querySelectorAll(
+        ".carousel-produtos"
+    );
+
+    destaques.forEach(destaque => {
+
+        const categoria = destaque.dataset.categoria;
+
+        const container = destaque.querySelector(
+            ".carousel-product-images"
+        );
+
+        if (!container) {
+            return;
+        }
+
+        // Seleciona os produtos da categoria
+
+        const produtos = produtosDisponiveis
+            .filter(produto => {
+                return produto.category === categoria;
+            })
+            .filter(produto => produto.thumbnail)
+            .slice(0, 3);
+
+        // Limpa as imagens anteriores
+
+        container.replaceChildren();
+
+        // Cria as imagens dinamicamente
+
+        produtos.forEach(produto => {
+
+            const imagem = document.createElement("img");
+
+            imagem.src = produto.thumbnail;
+            imagem.alt = produto.title;
+            imagem.className = "carousel-product-image";
+
+            imagem.addEventListener("error", () => {
+                imagem.remove();
+            });
+
+            container.appendChild(imagem);
+
+        });
+
+    });
+
+}
+
+
+// ==================================================
+// FILTRAGEM PELOS BOTÕES DO CARROSSEL
+// ==================================================
+
+const botoesDestaques = document.querySelectorAll(
+    "[data-destaque-categoria]"
+);
+
+botoesDestaques.forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        // Identifica a categoria do destaque
+
+        categoriaSelecionada =
+            botao.dataset.destaqueCategoria;
+
+        // Limpa a pesquisa anterior
+
+        const campoBusca = document.getElementById(
+            "campo-busca-produtos"
+        );
+
+        if (campoBusca) {
+            campoBusca.value = "";
+        }
+
+        // Atualiza os filtros de categoria
+
+        exibirFiltrosCategorias();
+
+        // Exibe os produtos da categoria escolhida
+
+        aplicarFiltrosProdutos();
+
+    });
+
+});
 
 
 // ==================================================

@@ -43,125 +43,199 @@
                         d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2ZM1 2v2h2l3.6 7.59-1.35 2.45C4.52 15.37 5.48 17 7 17h12v-2H7l1.1-2h7.45c.75 0 1.41-.41 1.75-1.03L21 4H5.21L4.27 2H1Zm5.21 4h11.42l-2.76 5H8.57L6.21 6ZM19 18c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2Z"
                     />
                 </svg>
-            </button>
+                    <!-- Contador de produtos do carrinho -->
+                    <span id="contador-carrinho" aria-live="polite">0</span>
+                </button>
 
         </div>
     </header>
 
-    <!-- Carrossel de destaques -->
-    <section class="hero-carousel" aria-label="Destaques da loja">
+    
+<!-- Carrossel de produtos em destaque -->
+<section class="hero-carousel" aria-label="Destaques da loja">
 
-        <div class="carousel-slides" aria-live="polite">
+    <div class="carousel-slides" aria-live="polite">
 
-            <!-- Primeiro destaque -->
-            <article class="carousel-slide is-active" aria-label="Destaque 1 de 3" aria-hidden="false">
+        <!-- Slide 1 - Beleza -->
+        <article class="carousel-slide is-active"
+            aria-label="Destaque 1 de 3"
+            aria-hidden="false">
 
-                <div class="carousel-copy">
-                    <p class="carousel-eyebrow">Destaques da loja</p>
-                    <h2>Encontre seus próximos favoritos</h2>
-                    <p>Explore o catálogo e descubra produtos para o seu dia a dia.</p>
-                    <a class="carousel-cta" href="carrinho.html">Ver carrinho</a>
-                </div>
+            <div class="carousel-copy">
 
-                <div class="carousel-art" aria-hidden="true">
-                    <span class="carousel-art-card">E</span>
-                    <span class="carousel-badge">Novidades</span>
-                    <span class="carousel-art-tag">Para você</span>
-                </div>
+                <p class="carousel-eyebrow">
+                    Beleza e cuidados pessoais
+                </p>
 
-            </article>
+                <h2>Realce sua beleza</h2>
 
-            <!-- Segundo destaque -->
-            <article class="carousel-slide" aria-label="Destaque 2 de 3" aria-hidden="true">
+                <p>
+                    Descubra produtos de maquiagem e cuidados
+                    pessoais para transformar sua rotina.
+                </p>
 
-                <div class="carousel-copy">
-                    <p class="carousel-eyebrow">Explore o catálogo</p>
-                    <h2>Uma nova escolha para sua rotina</h2>
-                    <p>Navegue pelos produtos disponíveis e encontre algo que combine com você.</p>
-                    <a class="carousel-cta" href="#produtos">Conhecer produtos</a>
-                </div>
-
-                <div class="carousel-art" aria-hidden="true">
-                    <span class="carousel-art-card">E</span>
-                    <span class="carousel-badge">Destaques</span>
-                    <span class="carousel-art-tag">Descubra</span>
-                </div>
-
-            </article>
-
-            <!-- Terceiro destaque -->
-            <article class="carousel-slide" aria-label="Destaque 3 de 3" aria-hidden="true">
-
-                <div class="carousel-copy">
-                    <p class="carousel-eyebrow">E-commerce</p>
-                    <h2>Seu próximo favorito pode estar aqui</h2>
-                    <p>Confira o catálogo e veja os produtos selecionados para você.</p>
-                    <a class="carousel-cta" href="#produtos">Explorar catálogo</a>
-                </div>
-
-                <div class="carousel-art" aria-hidden="true">
-                    <span class="carousel-art-card">E</span>
-                    <span class="carousel-badge">Catálogo</span>
-                    <span class="carousel-art-tag">Encontre</span>
-                </div>
-
-            </article>
-
-        </div>
-
-        <!-- Controles do carrossel -->
-        <div class="carousel-controls" aria-label="Controles do carrossel">
-
-            <button
-                class="carousel-arrow"
-                type="button"
-                data-carousel-direction="previous"
-                aria-label="Destaque anterior"
-            >
-                &lsaquo;
-            </button>
-
-            <!-- Indicadores dos destaques -->
-            <div class="carousel-indicators" role="group" aria-label="Selecionar destaque">
-
-                <button
-                    class="carousel-indicator"
-                    type="button"
-                    data-carousel-indicator="0"
-                    aria-label="Mostrar destaque 1"
-                    aria-current="true"
-                ></button>
-
-                <button
-                    class="carousel-indicator"
-                    type="button"
-                    data-carousel-indicator="1"
-                    aria-label="Mostrar destaque 2"
-                    aria-current="false"
-                ></button>
-
-                <button
-                    class="carousel-indicator"
-                    type="button"
-                    data-carousel-indicator="2"
-                    aria-label="Mostrar destaque 3"
-                    aria-current="false"
-                ></button>
+                <a class="carousel-cta"
+                    href="#produtos"
+                    data-destaque-categoria="beauty">
+                    Explorar produtos
+                </a>
 
             </div>
 
-            <button
-                class="carousel-arrow"
+            <div class="carousel-art carousel-produtos"
+                data-categoria="beauty">
+
+                <div class="carousel-product-images"></div>
+
+                <span class="carousel-badge">
+                    Beleza
+                </span>
+
+                <span class="carousel-art-tag">
+                    Destaques
+                </span>
+
+            </div>
+
+        </article>
+
+        <!-- Slide 2 - Perfumaria -->
+        <article class="carousel-slide"
+            aria-label="Destaque 2 de 3"
+            aria-hidden="true">
+
+            <div class="carousel-copy">
+
+                <p class="carousel-eyebrow">
+                    Perfumaria
+                </p>
+
+                <h2>Encontre sua fragrância favorita</h2>
+
+                <p>
+                    Explore fragrâncias marcantes e descubra
+                    perfumes que combinam com sua personalidade.
+                </p>
+
+                <a class="carousel-cta"
+                    href="#produtos"
+                    data-destaque-categoria="fragrances">
+                    Ver perfumes
+                </a>
+
+            </div>
+
+            <div class="carousel-art carousel-produtos"
+                data-categoria="fragrances">
+
+                <div class="carousel-product-images"></div>
+
+                <span class="carousel-badge">
+                    Fragrâncias
+                </span>
+
+                <span class="carousel-art-tag">
+                    Seleção especial
+                </span>
+
+            </div>
+
+        </article>
+
+        <!-- Slide 3 - Móveis -->
+        <article class="carousel-slide"
+            aria-label="Destaque 3 de 3"
+            aria-hidden="true">
+
+            <div class="carousel-copy">
+
+                <p class="carousel-eyebrow">
+                    Casa e decoração
+                </p>
+
+                <h2>Transforme seu ambiente</h2>
+
+                <p>
+                    Encontre móveis que combinam conforto,
+                    personalidade e estilo para sua casa.
+                </p>
+
+                <a class="carousel-cta"
+                    href="#produtos"
+                    data-destaque-categoria="furniture">
+                    Conhecer produtos
+                </a>
+
+            </div>
+
+            <div class="carousel-art carousel-produtos"
+                data-categoria="furniture">
+
+                <div class="carousel-product-images"></div>
+
+                <span class="carousel-badge">
+                    Casa
+                </span>
+
+                <span class="carousel-art-tag">
+                    Conforto e estilo
+                </span>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- Controles do carrossel -->
+    <div class="carousel-controls"
+        aria-label="Controles do carrossel">
+
+        <button class="carousel-arrow"
+            type="button"
+            data-carousel-direction="previous"
+            aria-label="Destaque anterior">
+            &lsaquo;
+        </button>
+
+        <div class="carousel-indicators"
+            role="group"
+            aria-label="Selecionar destaque">
+
+            <button class="carousel-indicator"
                 type="button"
-                data-carousel-direction="next"
-                aria-label="Próximo destaque"
-            >
-                &rsaquo;
+                data-carousel-indicator="0"
+                aria-label="Mostrar destaque 1"
+                aria-current="true">
+            </button>
+
+            <button class="carousel-indicator"
+                type="button"
+                data-carousel-indicator="1"
+                aria-label="Mostrar destaque 2"
+                aria-current="false">
+            </button>
+
+            <button class="carousel-indicator"
+                type="button"
+                data-carousel-indicator="2"
+                aria-label="Mostrar destaque 3"
+                aria-current="false">
             </button>
 
         </div>
 
-    </section>
+        <button class="carousel-arrow"
+            type="button"
+            data-carousel-direction="next"
+            aria-label="Próximo destaque">
+            &rsaquo;
+        </button>
+
+    </div>
+
+</section>
+
 
     <!-- Pilares da loja -->
     <section class="benefits-strip" aria-label="Pilares da loja">
@@ -226,19 +300,7 @@
         <!-- Título principal -->
         <h1>Catálogo de Produtos</h1>
 
-        <!-- Navegação para a página do carrinho -->
-        <div class="navegacao-carrinho">
-
-            <a href="carrinho.html" class="btn-carrinho">
-
-                🛒 Meu Carrinho
-
-                <!-- Contador de produtos adicionados -->
-                <span id="contador-carrinho" aria-live="polite">0</span>
-
-            </a>
-
-        </div>
+        
 
         <!-- Área destinada à consulta individual de produtos -->
         <div class="consulta" id="consulta">
