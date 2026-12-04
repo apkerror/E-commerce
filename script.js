@@ -1,27 +1,13 @@
-/*
-    URL principal da API.
-    Essa URL permite buscar os produtos disponíveis.
-*/
 const API_URL = "https://dummyjson.com/products";
-
-/*
-    Define a quantidade máxima de produtos disponíveis no catálogo.
-*/
 const LIMITE_PRODUTOS = 20;
 
-/*
-    Guarda os produtos recebidos da API para permitir a busca.
-*/
 let produtosDisponiveis = [];
+let categoriaSelecionada = "todas";
 
 // ==================================================
-// FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
+// CRIAÇÃO E EXIBIÇÃO DOS CARDS
 // ==================================================
 
-/*
-    Recebe um produto e retorna sua estrutura HTML.
-    Essa função permite reutilizar a criação dos cards.
-*/
 function criarCard(produto, individual = false) {
 
     return `
@@ -36,43 +22,25 @@ function criarCard(produto, individual = false) {
 
             <div class="product-info">
 
-                <h3 class="product-title">
-                    ${produto.title}
-                </h3>
-
-                <p class="product-description">
-                    ${produto.description}
-                </p>
+                <h3 class="product-title">${produto.title}</h3>
+                <p class="product-description">${produto.description}</p>
 
                 <div class="product-price">
                     R$ ${produto.price.toFixed(2)}
                 </div>
 
                 ${individual ? `
-                    <p>
-                        ID: ${produto.id}
-                    </p>
+                    <p>ID: ${produto.id}</p>
                 ` : `
-                    <button class="btn-buy">
-                        Comprar agora
-                    </button>
+                    <button class="btn-buy">Comprar agora</button>
                 `}
 
             </div>
-
         </div>
     `;
 
 }
 
-// ==================================================
-// FUNÇÃO PARA EXIBIR PRODUTOS
-// ==================================================
-
-/*
-    Mostra os cards recebidos ou uma mensagem
-    quando nenhum produto corresponde à busca.
-*/
 function exibirProdutos(produtos) {
 
     const container = document.getElementById("lista-produtos");
@@ -80,25 +48,148 @@ function exibirProdutos(produtos) {
     if (produtos.length === 0) {
         container.innerHTML = `
             <p class="mensagem">
-                Nenhum produto encontrado.
+                Nenhum produto corresponde aos filtros selecionados.
             </p>
         `;
         return;
     }
 
-    container.innerHTML = produtos.map(produto => {
-        return criarCard(produto);
-    }).join("");
+    container.innerHTML = produtos
+        .map(produto => criarCard(produto, false))
+        .join("");
 
 }
 
 // ==================================================
-// FUNÇÃO PARA CARREGAR OS PRODUTOS
+// FILTROS POR CATEGORIA E TEXTO
 // ==================================================
 
-/*
-    Busca os produtos na API e mostra os cards na página.
-*/
+function formatarNomeCategoria(categoria) {
+
+    return categoria
+        .split("-")
+        .map(palavra => {
+            return palavra.charAt(0).toLocaleUpperCase("pt-BR") + palavra.slice(1);
+        })
+        .join(" ");
+
+}
+
+function criarBotaoCategoria(categoria, texto) {
+
+    const botao = document.createElement("button");
+
+    botao.type = "button";
+    botao.className = "category-filter";
+    botao.dataset.category = categoria;
+    botao.textContent = texto;
+    botao.setAttribute(
+        "aria-pressed",
+        String(categoria === categoriaSelecionada)
+    );
+
+    return botao;
+
+}
+
+function exibirFiltrosCategorias() {
+
+    const container = document.getElementById("filtros-categorias");
+
+    if (!container) {
+        return;
+    }
+
+    const categorias = [
+        ...new Set(
+            produtosDisponiveis
+                .map(produto => produto.category)
+                .filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    container.replaceChildren();
+
+    container.append(
+        criarBotaoCategoria("todas", "Todas")
+    );
+
+    categorias.forEach(categoria => {
+        container.append(
+            criarBotaoCategoria(categoria, formatarNomeCategoria(categoria))
+        );
+    });
+
+}
+
+function aplicarFiltrosProdutos() {
+
+    const campoBusca = document.getElementById("campo-busca-produtos");
+    const termoBusca = campoBusca.value.trim().toLocaleLowerCase("pt-BR");
+
+    const produtosFiltrados = produtosDisponiveis.filter(produto => {
+
+        const correspondeCategoria =
+            categoriaSelecionada === "todas" ||
+            produto.category === categoriaSelecionada;
+
+        const textoProduto = `
+            ${produto.title}
+            ${produto.description}
+        `.toLocaleLowerCase("pt-BR");
+
+        const correspondeBusca =
+            termoBusca === "" ||
+            textoProduto.includes(termoBusca);
+
+        return correspondeCategoria && correspondeBusca;
+
+    });
+
+    exibirProdutos(produtosFiltrados);
+
+}
+
+const botaoBuscar = document.getElementById("btn-buscar-produtos");
+const campoBuscaProdutos = document.getElementById("campo-busca-produtos");
+const filtrosCategorias = document.getElementById("filtros-categorias");
+
+botaoBuscar.addEventListener("click", aplicarFiltrosProdutos);
+
+campoBuscaProdutos.addEventListener("keydown", evento => {
+    if (evento.key === "Enter") {
+        evento.preventDefault();
+        aplicarFiltrosProdutos();
+    }
+});
+
+filtrosCategorias.addEventListener("click", evento => {
+
+    const botao = evento.target.closest("button[data-category]");
+
+    if (!botao) {
+        return;
+    }
+
+    categoriaSelecionada = botao.dataset.category;
+
+    filtrosCategorias
+        .querySelectorAll("button[data-category]")
+        .forEach(filtro => {
+            filtro.setAttribute(
+                "aria-pressed",
+                String(filtro === botao)
+            );
+        });
+
+    aplicarFiltrosProdutos();
+
+});
+
+// ==================================================
+// CARREGAMENTO DOS PRODUTOS
+// ==================================================
+
 async function carregaProdutos() {
 
     const container = document.getElementById("lista-produtos");
@@ -120,11 +211,13 @@ async function carregaProdutos() {
         }
 
         produtosDisponiveis = dados.products.slice(0, LIMITE_PRODUTOS);
-        exibirProdutos(produtosDisponiveis);
+        exibirFiltrosCategorias();
+        aplicarFiltrosProdutos();
 
     } catch (erro) {
 
         produtosDisponiveis = [];
+        exibirFiltrosCategorias();
 
         container.innerHTML = `
             <p class="mensagem">
@@ -135,63 +228,13 @@ async function carregaProdutos() {
         console.error(erro);
 
     }
-}
-
-// ==================================================
-// BUSCA DE PRODUTOS
-// ==================================================
-
-/*
-    Filtra os produtos pelo nome ou pela descrição.
-    Se o campo estiver vazio, mostra novamente todos.
-*/
-function buscarProdutos() {
-
-    const campoBusca = document.getElementById("campo-busca-produtos");
-    const termoBusca = campoBusca.value.trim().toLocaleLowerCase("pt-BR");
-
-    if (termoBusca === "") {
-        exibirProdutos(produtosDisponiveis);
-        return;
-    }
-
-    const produtosFiltrados = produtosDisponiveis.filter(produto => {
-        const textoProduto = `
-            ${produto.title}
-            ${produto.description}
-        `.toLocaleLowerCase("pt-BR");
-
-        return textoProduto.includes(termoBusca);
-    });
-
-    exibirProdutos(produtosFiltrados);
 
 }
 
-const botaoBuscar = document.getElementById("btn-buscar-produtos");
-const campoBuscaProdutos = document.getElementById("campo-busca-produtos");
-
-botaoBuscar.addEventListener("click", buscarProdutos);
-
-/*
-    Também executa a busca quando a pessoa pressiona Enter.
-*/
-campoBuscaProdutos.addEventListener("keydown", evento => {
-
-    if (evento.key === "Enter") {
-        evento.preventDefault();
-        buscarProdutos();
-    }
-
-});
-
 // ==================================================
-// FUNÇÃO PARA CONSULTAR UM PRODUTO PELO ID
+// CONSULTA DE PRODUTO PELO ID
 // ==================================================
 
-/*
-    Consulta um produto usando o ID digitado pelo usuário.
-*/
 async function consultaProduto() {
 
     const campoId = document.getElementById("produto-id");
@@ -209,7 +252,6 @@ async function consultaProduto() {
                 Digite um ID válido entre 1 e ${LIMITE_PRODUTOS}.
             </p>
         `;
-
         return;
     }
 
@@ -230,7 +272,6 @@ async function consultaProduto() {
         }
 
         const produto = await resposta.json();
-
         resultado.innerHTML = criarCard(produto, true);
 
     } catch (erro) {
@@ -252,6 +293,19 @@ async function consultaProduto() {
     }
 
 }
+
+document
+    .getElementById("btn-consultar")
+    .addEventListener("click", consultaProduto);
+
+document
+    .getElementById("produto-id")
+    .addEventListener("keydown", evento => {
+        if (evento.key === "Enter") {
+            evento.preventDefault();
+            consultaProduto();
+        }
+    });
 
 // ==================================================
 // CARROSSEL DE DESTAQUES
@@ -390,27 +444,5 @@ if (carrossel) {
 
 }
 
-// ==================================================
-// EVENTOS DA CONSULTA POR ID
-// ==================================================
-
-document
-    .getElementById("btn-consultar")
-    .addEventListener("click", consultaProduto);
-
-document
-    .getElementById("produto-id")
-    .addEventListener("keydown", evento => {
-
-        if (evento.key === "Enter") {
-            evento.preventDefault();
-            consultaProduto();
-        }
-
-    });
-
-// ==================================================
-// INICIALIZAÇÃO DO PROJETO
-// ==================================================
-
+// Carrega os produtos ao abrir a página
 carregaProdutos();
