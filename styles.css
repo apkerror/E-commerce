@@ -1,5 +1,8 @@
 
-/* Define a paleta de cores do projeto */
+/* ==================================================
+   PALETA DE CORES - VITRA
+   ================================================== */
+
 :root {
     --cor-primaria: #164E63;
     --cor-secundaria: #EA580C;
@@ -8,30 +11,923 @@
     --cor-branco: #FFFFFF;
     --cor-titulo: #0F172A;
     --cor-texto: #64748B;
+    --cor-borda: #D8E1E9;
 }
 
-/* Define a aparência geral da página */
+
+/* ==================================================
+   CONFIGURAÇÕES GERAIS
+   ================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     padding: 20px;
-    background-color:  #F1F5F9;
+    background-color: var(--cor-fundo);
+    color: var(--cor-titulo);
     font-family: Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
 }
 
-/* Organiza o conteúdo principal e limita sua largura */
+img {
+    max-width: 100%;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    padding: 12px 20px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--cor-hover);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--cor-secundaria);
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   CONTROLE DA PÁGINA INICIAL E DO CATÁLOGO
+   ================================================== */
+
+/* Esconde completamente os elementos quando necessário */
+
+#area-produtos[hidden],
+#sobre-loja[hidden] {
+    display: none !important;
+}
+
+/* Exibe o catálogo com uma animação suave */
+
+#area-produtos:not([hidden]) {
+    display: block;
+    animation: aparecerCatalogo 0.5s ease;
+    scroll-margin-top: 110px;
+}
+
+#consulta,
+#produtos {
+    scroll-margin-top: 110px;
+}
+
+#sobre-loja:not([hidden]) {
+    animation: aparecerCatalogo 0.5s ease;
+}
+
+@keyframes aparecerCatalogo {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   CABEÇALHO
+   ================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin: -20px -20px 32px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.12);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 68px;
+    margin: 0 auto;
+    padding: 8px 24px;
+}
+
+
+/* ==================================================
+   LOGOTIPO DA VITRA
+   ================================================== */
+
+.store-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    color: var(--cor-branco);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.store-logo-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    transition: transform 0.3s ease;
+}
+
+.store-logo-mark svg {
+    display: block;
+}
+
+.store-logo:hover .store-logo-mark {
+    transform: rotate(-8deg);
+}
+
+.store-logo-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+
+/* ==================================================
+   MENU DE NAVEGAÇÃO
+   ================================================== */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.main-nav a {
+    position: relative;
+    color: var(--cor-branco);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: #FED7AA;
+}
+
+
+/* ==================================================
+   BOTÃO DO CARRINHO NO CABEÇALHO
+   ================================================== */
+
+.cart-button {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+}
+
+.cart-button svg {
+    display: block;
+}
+
+.cart-button:hover {
+    background-color: var(--cor-hover);
+}
+
+.cart-button:focus-visible {
+    outline: 3px solid var(--cor-branco);
+    outline-offset: 3px;
+}
+
+
+/* Contador de produtos */
+
+#contador-carrinho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 6px;
+    border-radius: 50px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.cart-button #contador-carrinho {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    border: 2px solid var(--cor-primaria);
+    font-size: 0.75rem;
+}
+
+
+/* ==================================================
+   CARROSSEL DE DESTAQUES
+   ================================================== */
+
+.hero-carousel {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto 34px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(
+        125deg,
+        var(--cor-primaria),
+        #0F3544
+    );
+    color: var(--cor-branco);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+.carousel-slides {
+    position: relative;
+    min-height: 380px;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 42px 64px 62px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(24px);
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        visibility 0.45s ease;
+}
+
+.carousel-slide.is-active {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+
+/* Cores de cada destaque */
+
+.carousel-slide:nth-child(1) {
+    background: linear-gradient(
+        125deg,
+        #164E63,
+        #0F3544
+    );
+}
+
+.carousel-slide:nth-child(2) {
+    background: linear-gradient(
+        125deg,
+        #312E81,
+        #172554
+    );
+}
+
+.carousel-slide:nth-child(3) {
+    background: linear-gradient(
+        125deg,
+        #164E63,
+        #134E4A
+    );
+}
+
+
+/* Textos do carrossel */
+
+.carousel-copy {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-width: 0;
+    max-width: 590px;
+}
+
+.carousel-eyebrow {
+    margin: 0 0 12px;
+    color: #FED7AA;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.carousel-copy h2 {
+    margin: 0 0 14px;
+    color: var(--cor-branco);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.1;
+}
+
+.carousel-copy > p:not(.carousel-eyebrow) {
+    max-width: 500px;
+    margin: 0 0 24px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+
+/* Botões do carrossel */
+
+.carousel-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.carousel-cta:hover {
+    background-color: var(--cor-hover);
+    transform: translateY(-2px);
+}
+
+.carousel-cta:focus-visible {
+    outline: 3px solid var(--cor-branco);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   IMAGENS DOS PRODUTOS NO CARROSSEL
+   ================================================== */
+
+.carousel-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 250px;
+    width: 250px;
+    height: 240px;
+}
+
+.carousel-produtos {
+    flex: 0 0 420px;
+    width: 420px;
+    height: 280px;
+}
+
+
+/* Círculos decorativos */
+
+.carousel-art::before,
+.carousel-art::after {
+    position: absolute;
+    content: "";
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.carousel-art::before {
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.carousel-art::after {
+    width: 170px;
+    height: 170px;
+    background-color: rgba(234, 88, 12, 0.2);
+}
+
+.carousel-produtos::before {
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.carousel-produtos::after {
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.25),
+        transparent 70%
+    );
+}
+
+
+/* Elemento decorativo alternativo */
+
+.carousel-art-card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 132px;
+    height: 132px;
+    place-items: center;
+    border-radius: 32px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    font-size: 5rem;
+    font-weight: 700;
+    transform: rotate(-7deg);
+    animation: carousel-float 4s ease-in-out infinite;
+}
+
+
+/* Container das imagens */
+
+.carousel-product-images {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Imagens individuais */
+
+.carousel-product-image {
+    position: absolute;
+    width: 160px;
+    height: 210px;
+    object-fit: contain;
+    filter: drop-shadow(
+        0 18px 15px rgba(0, 0, 0, 0.35)
+    );
+    transition: transform 0.4s ease;
+}
+
+
+/* Produto da esquerda */
+
+.carousel-product-image:nth-child(1) {
+    left: 0;
+    z-index: 1;
+    transform: rotate(-12deg);
+    animation: produto-flutuante 4s ease-in-out infinite;
+}
+
+
+/* Produto central */
+
+.carousel-product-image:nth-child(2) {
+    width: 200px;
+    height: 260px;
+    z-index: 3;
+    animation: produto-flutuante 4.5s ease-in-out infinite;
+}
+
+
+/* Produto da direita */
+
+.carousel-product-image:nth-child(3) {
+    right: 0;
+    z-index: 1;
+    transform: rotate(12deg);
+    animation: produto-flutuante 5s ease-in-out infinite;
+}
+
+
+/* Centraliza a imagem caso exista somente um produto */
+
+.carousel-product-image:only-child {
+    left: auto;
+    right: auto;
+    width: 55%;
+    height: 90%;
+    transform: none;
+}
+
+
+/* Efeito ao passar o mouse */
+
+.carousel-product-image:hover {
+    transform: scale(1.12);
+    z-index: 4;
+}
+
+
+/* Etiquetas decorativas */
+
+.carousel-badge,
+.carousel-art-tag {
+    position: absolute;
+    z-index: 5;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    animation: carousel-float 4.5s ease-in-out infinite;
+}
+
+.carousel-badge {
+    top: 0;
+    right: 0;
+}
+
+.carousel-art-tag {
+    bottom: 0;
+    left: 0;
+    animation-delay: 0.5s;
+}
+
+
+/* Animações flutuantes */
+
+@keyframes carousel-float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+@keyframes produto-flutuante {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+
+/* ==================================================
+   CONTROLES DO CARROSSEL
+   ================================================== */
+
+.carousel-controls {
+    position: absolute;
+    z-index: 10;
+    right: 24px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carousel-arrow {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.carousel-indicators {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px;
+}
+
+button.carousel-indicator {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--cor-branco);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+button.carousel-indicator:hover {
+    background-color: #FED7AA;
+}
+
+button.carousel-indicator[aria-current="true"] {
+    background-color: var(--cor-branco);
+    transform: scale(1.2);
+}
+
+
+/* ==================================================
+   FAIXA DE BENEFÍCIOS
+   ================================================== */
+
+.benefits-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto 38px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+}
+
+.benefit-icon {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 13px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-primaria);
+}
+
+.benefit-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.benefit-copy h2 {
+    margin: 0 0 4px;
+    color: var(--cor-titulo);
+    font-size: 1rem;
+}
+
+.benefit-copy p {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+
+/* ==================================================
+   SOBRE A LOJA VITRA
+   ================================================== */
+
+.sobre-loja {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 60px 40px;
+    background-color: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+
+/* Apresentação institucional */
+
+.sobre-apresentacao {
+    max-width: 850px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.sobre-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--cor-secundaria);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.sobre-apresentacao h2 {
+    margin: 0 0 15px;
+    color: var(--cor-primaria);
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.sobre-linha {
+    width: 65px;
+    height: 4px;
+    margin: 0 auto 30px;
+    background-color: var(--cor-secundaria);
+    border-radius: 10px;
+}
+
+.sobre-apresentacao p {
+    margin-bottom: 18px;
+    color: var(--cor-texto);
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+
+/* ==================================================
+   MISSÃO, VISÃO E VALORES
+   ================================================== */
+
+.sobre-pilares {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.sobre-card {
+    padding: 35px 25px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 15px;
+    text-align: center;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.sobre-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.10);
+}
+
+
+/* Ícones institucionais */
+
+.sobre-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 22px;
+    border-radius: 18px;
+    background-color: #FFEDD5;
+    color: var(--cor-secundaria);
+}
+
+.sobre-icone svg {
+    width: 35px;
+    height: 35px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sobre-card h3 {
+    margin: 0 0 15px;
+    color: var(--cor-primaria);
+    font-size: 1.3rem;
+}
+
+.sobre-card p {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   CHAMADA PARA CONHECER OS PRODUTOS
+   ================================================== */
+
+.sobre-chamada {
+    padding: 45px 25px;
+    border-radius: 15px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #164E63,
+        #0F3544
+    );
+}
+
+.sobre-chamada h2 {
+    margin: 0 0 15px;
+    color: var(--cor-branco);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.sobre-chamada p {
+    margin-bottom: 25px;
+    color: #CBD5E1;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+#btn-explorar-loja {
+    padding: 15px 30px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    border-radius: 8px;
+    font-weight: 700;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+#btn-explorar-loja:hover {
+    background-color: var(--cor-hover);
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   CONTEÚDO PRINCIPAL DO CATÁLOGO
+   ================================================== */
+
 .container {
     max-width: 1400px;
     margin: auto;
 }
 
-/* Estiliza o título principal */
 h1 {
+    margin: 26px 0 30px;
+    color: var(--cor-titulo);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.15;
     text-align: center;
-    color: #0F172A;
-    margin-bottom: 30px;
 }
 
-/* Organiza os elementos da área de consulta */
+.container > h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 34px 0 18px;
+    color: var(--cor-titulo);
+    font-size: 1.5rem;
+}
+
+.container > h2::before {
+    width: 5px;
+    height: 1.3em;
+    border-radius: 999px;
+    background-color: var(--cor-secundaria);
+    content: "";
+}
+
+
+/* ==================================================
+   CONSULTA INDIVIDUAL PELO ID
+   ================================================== */
+
 .consulta {
     display: flex;
     justify-content: center;
@@ -39,123 +935,1161 @@ h1 {
     margin-bottom: 30px;
 }
 
-/* Estiliza o campo de pesquisa */
 .consulta input {
-    padding: 12px;
     width: 250px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: var(--cor-branco);
+    color: var(--cor-titulo);
+    font: inherit;
 }
 
-/* Estiliza os botões */
-button {
-    background-color: #EA580C;
-    color: #FFFFFF;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+.consulta input:focus {
+    border-color: var(--cor-primaria);
+    outline: 3px solid rgba(22, 78, 99, 0.16);
 }
 
-/* Altera a cor do botão quando o mouse passa sobre ele */
-button:hover {
-    background-color: #C2410C;
-}
-
-/* Organiza os cards em uma grade responsiva */
-#lista-produtos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-}
-
-/* Define a aparência dos cards */
-.product-card {
-    background-color: #FFFFFF;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Cria um efeito de elevação ao passar o mouse sobre o card */
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
-}
-
-/* Define o tamanho e o comportamento das imagens */
-.product-image {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-    transition: transform 0.3s ease;
-}
-
-/* Amplia suavemente a imagem ao passar o mouse sobre o card */
-.product-card:hover .product-image {
-    transform: scale(1.05);
-}
-
-/* Organiza as informações dentro dos cards */
-.product-info {
-    padding: 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-/* Estiliza o nome do produto */
-.product-title {
-    font-size: 1.2rem;
-    color: #0F172A;
-    font-weight: 700;
-    margin-bottom: 10px;
-    line-height: 1.4;
-}
-
-/* Estiliza a descrição do produto */
-.product-description {
-    font-size: 0.9rem;
-    color: #64748B;
-    min-height: 48px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-/* Destaca o preço do produto */
-.product-price {
-    font-size: 1.3rem;
-    color: #164E63;
-    font-weight: 700;
-    margin-bottom: 20px;
-    margin-top: auto;
-}
-
-/* Organiza a área da consulta individual */
 #resultado-consulta {
     max-width: 350px;
     margin: 0 auto 30px;
 }
 
-/* Estiliza mensagens de carregamento e erros */
-.mensagem {
-    text-align: center;
-    color: #555;
-    margin: 20px 0;
+#resultado-consulta:empty {
+    display: none;
 }
 
-/* Adapta a área de consulta para telas pequenas */
+.mensagem {
+    margin: 20px 0;
+    color: var(--cor-texto);
+    text-align: center;
+}
+
+
+/* ==================================================
+   PESQUISA DE PRODUTOS
+   ================================================== */
+
+.busca-produtos {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    padding: 8px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.busca-produtos input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+.busca-produtos input:focus {
+    border-color: var(--cor-primaria);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(22, 78, 99, 0.13);
+}
+
+.busca-produtos button {
+    min-width: 112px;
+}
+
+
+/* ==================================================
+   FILTROS POR CATEGORIAS
+   ================================================== */
+
+.category-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 24px;
+}
+
+button.category-filter {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 16px;
+    border: 1px solid var(--cor-primaria);
+    border-radius: 999px;
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+button.category-filter:hover {
+    border-color: var(--cor-hover);
+    background-color: var(--cor-hover);
+    color: var(--cor-branco);
+}
+
+button.category-filter[aria-pressed="true"] {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+button.category-filter[aria-pressed="true"]:hover {
+    border-color: var(--cor-hover);
+    background-color: var(--cor-hover);
+}
+
+
+/* ==================================================
+   LISTA DE PRODUTOS
+   ================================================== */
+
+#lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(250px, 1fr)
+    );
+    gap: 25px;
+}
+
+/* Centraliza mensagens na lista de produtos */
+
+#lista-produtos > .mensagem {
+    grid-column: 1 / -1;
+}
+
+
+/* ==================================================
+   CARDS DOS PRODUTOS
+   ================================================== */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    padding: 10px;
+    object-fit: contain;
+    background-color: var(--cor-branco);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+}
+
+.product-title {
+    margin: 0 0 10px;
+    color: var(--cor-titulo);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.product-description {
+    min-height: 48px;
+    margin: 0 0 15px;
+    color: var(--cor-texto);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.product-price {
+    margin: auto 0 18px;
+    color: var(--cor-primaria);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+
+/* Botão de compra */
+
+.btn-buy {
+    width: 100%;
+}
+
+.btn-buy:disabled {
+    background-color: #15803D;
+    color: var(--cor-branco);
+    opacity: 1;
+}
+
+
+/* ==================================================
+   RODAPÉ DA VITRA
+   ================================================== */
+
+.site-footer {
+    margin: 32px -20px -20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 60px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.footer-content p {
+    margin: 0;
+    color: var(--cor-branco);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.footer-brand {
+    text-align: center;
+}
+
+.footer-brand h2 {
+    margin: 0 0 8px;
+    color: var(--cor-branco);
+    font-size: 2rem;
+    letter-spacing: 6px;
+}
+
+.footer-brand p {
+    color: #CBD5E1;
+    font-size: 0.95rem;
+}
+
+
+/* ==================================================
+   CARRINHO DE COMPRAS
+   ================================================== */
+
+#carrinho-compras {
+    min-width: 0;
+    padding: 25px;
+    margin-bottom: 30px;
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#carrinho-compras h2 {
+    margin: 0 0 20px;
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+}
+
+
+/* Lista de produtos adicionados */
+
+#lista-carrinho {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#lista-carrinho > p {
+    padding: 20px;
+    color: var(--cor-texto);
+    text-align: center;
+}
+
+
+/* Estrutura de cada produto */
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background-color: var(--cor-fundo);
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+
+/* Imagem do produto */
+
+.imagem-carrinho {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+}
+
+
+/* Informações do produto */
+
+.info-carrinho {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-carrinho h3 {
+    margin: 0 0 8px;
+    color: var(--cor-titulo);
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.info-carrinho p {
+    margin: 0 0 12px;
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+}
+
+.info-carrinho .subtotal-produto {
+    color: var(--cor-primaria);
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   CONTROLE DE QUANTIDADE
+   ================================================== */
+
+.controle-quantidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.controle-quantidade button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border-radius: 6px;
+    font-size: 1.2rem;
+}
+
+.controle-quantidade button:hover {
+    background-color: #0E7490;
+}
+
+.controle-quantidade span {
+    min-width: 25px;
+    color: var(--cor-titulo);
+    text-align: center;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   BOTÃO DE REMOÇÃO
+   ================================================== */
+
+.btn-remover {
+    padding: 8px 14px;
+    background-color: transparent;
+    color: #DC2626;
+    border: 1px solid #DC2626;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-remover:hover {
+    background-color: #DC2626;
+    color: var(--cor-branco);
+}
+
+
+/* ==================================================
+   NAVEGAÇÃO DO CARRINHO
+   ================================================== */
+
+.navegacao-carrinho {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--cor-primaria);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.btn-voltar:hover {
+    color: var(--cor-secundaria);
+}
+
+.btn-carrinho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-carrinho:hover {
+    background-color: #0E7490;
+}
+
+
+/* ==================================================
+   LAYOUT DO CARRINHO
+   ================================================== */
+
+.layout-carrinho {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(280px, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+
+.layout-carrinho #carrinho-compras {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   RESUMO DO PEDIDO
+   ================================================== */
+
+.resumo-pedido {
+    position: sticky;
+    top: 20px;
+    padding: 25px;
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.resumo-pedido h2 {
+    margin: 0 0 25px;
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+}
+
+.linha-resumo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+}
+
+.linha-resumo span:last-child {
+    color: var(--cor-titulo);
+    font-weight: bold;
+    text-align: right;
+}
+
+
+/* Valor total do pedido */
+
+.resumo-carrinho {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #E2E8F0;
+}
+
+.resumo-carrinho h3 {
+    margin: 0;
+    color: var(--cor-titulo);
+    font-size: 1.2rem;
+}
+
+#total-carrinho {
+    margin-left: 8px;
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.resumo-pedido .resumo-carrinho {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.resumo-pedido #total-carrinho {
+    margin-left: 0;
+    font-size: 2rem;
+}
+
+
+/* ==================================================
+   FINALIZAÇÃO DA COMPRA
+   ================================================== */
+
+#btn-finalizar {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+#btn-finalizar:hover {
+    background-color: var(--cor-hover);
+}
+
+#btn-finalizar:disabled {
+    background-color: #CBD5E1;
+    color: #475569;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.aviso-compra {
+    margin-bottom: 0;
+    color: var(--cor-texto);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE - TELAS MENORES
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    .carousel-slide {
+        padding: 35px 40px 60px;
+    }
+
+    .carousel-produtos {
+        flex-basis: 300px;
+        width: 300px;
+        height: 250px;
+    }
+
+    .carousel-product-image {
+        width: 115px;
+        height: 160px;
+    }
+
+    .carousel-product-image:nth-child(2) {
+        width: 150px;
+        height: 210px;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE DO CARRINHO
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .layout-carrinho {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .resumo-pedido {
+        position: static;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE - TABLETS
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    /* Cabeçalho */
+
+    .site-header {
+        margin: -15px -15px 28px;
+    }
+
+    .header-content {
+        gap: 16px;
+        padding: 10px 20px;
+    }
+
+    .main-nav {
+        gap: 16px;
+    }
+
+    .store-logo-name {
+        font-size: 1.3rem;
+        letter-spacing: 3px;
+    }
+
+    /* Carrossel */
+
+    .hero-carousel {
+        margin-bottom: 28px;
+    }
+
+    .carousel-slides {
+        min-height: 420px;
+    }
+
+    .carousel-slide {
+        padding: 30px 25px 62px;
+        gap: 15px;
+    }
+
+    .carousel-copy h2 {
+        font-size: 1.9rem;
+    }
+
+    .carousel-art {
+        flex-basis: 210px;
+        width: 210px;
+    }
+
+    .carousel-produtos {
+        flex-basis: 220px;
+        width: 220px;
+        height: 200px;
+    }
+
+    .carousel-art::before {
+        width: 190px;
+        height: 190px;
+    }
+
+    .carousel-art::after {
+        width: 150px;
+        height: 150px;
+    }
+
+    .carousel-product-image {
+        width: 90px;
+        height: 130px;
+    }
+
+    .carousel-product-image:nth-child(2) {
+        width: 120px;
+        height: 170px;
+    }
+
+    .carousel-controls {
+        right: 18px;
+    }
+
+    /* Benefícios */
+
+    .benefits-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .benefit-item {
+        min-height: 84px;
+        padding: 14px;
+    }
+
+    .benefit-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Sobre a loja */
+
+    .sobre-loja {
+        margin: 25px auto;
+        padding: 35px 25px;
+    }
+
+    .sobre-apresentacao {
+        margin-bottom: 30px;
+    }
+
+    .sobre-pilares {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .sobre-card {
+        padding: 25px 20px;
+    }
+
+    /* Catálogo */
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    .container > h2 {
+        font-size: 1.35rem;
+    }
+
+    .busca-produtos {
+        max-width: 100%;
+    }
+
+    #lista-produtos {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+
+    /* Rodapé */
+
+    .site-footer {
+        margin: 28px -15px -15px;
+    }
+
+    .footer-content {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE - CELULARES
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    /* Organiza o cabeçalho em duas linhas */
+
+    .header-content {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 16px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 16px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .main-nav a {
+        font-size: 0.9rem;
+    }
+
+    .cart-button {
+        order: 2;
+    }
+
+    #area-produtos:not([hidden]),
+    #consulta,
+    #produtos {
+        scroll-margin-top: 150px;
+    }
+
+    /* Organiza o carrossel verticalmente */
+
+    .carousel-slides {
+        min-height: 0;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 25px 20px 65px;
+    }
+
+    .carousel-slide.is-active {
+        position: relative;
+        min-height: 540px;
+    }
+
+    .carousel-copy {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .carousel-copy h2 {
+        font-size: 1.7rem;
+    }
+
+    .carousel-copy > p:not(.carousel-eyebrow) {
+        font-size: 0.92rem;
+    }
+
+    .carousel-produtos {
+        position: relative;
+        flex: 0 0 200px;
+        width: 100%;
+        max-width: 280px;
+        height: 200px;
+        opacity: 1;
+    }
+
+    .carousel-product-image {
+        width: 100px;
+        height: 140px;
+    }
+
+    .carousel-product-image:nth-child(2) {
+        width: 140px;
+        height: 190px;
+    }
+
+    .carousel-badge,
+    .carousel-art-tag {
+        display: none;
+    }
+
+    .carousel-controls {
+        right: 50%;
+        bottom: 14px;
+        transform: translateX(50%);
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE - CELULARES MENORES
+   ================================================== */
+
 @media (max-width: 500px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .site-header {
+        margin: -12px -12px 24px;
+    }
+
+    .store-logo-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .store-logo-name {
+        font-size: 1.3rem;
+        letter-spacing: 3px;
+    }
+
+    .hero-carousel {
+        margin-bottom: 24px;
+    }
+
+    .carousel-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Sobre a VITRA */
+
+    .sobre-loja {
+        padding: 25px 15px;
+    }
+
+    .sobre-etiqueta {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+    }
+
+    .sobre-apresentacao p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .sobre-chamada {
+        padding: 30px 15px;
+    }
+
+    #btn-explorar-loja {
+        width: 100%;
+    }
+
+    /* Títulos */
+
+    h1 {
+        margin: 20px 0;
+        font-size: 1.5rem;
+    }
+
+    .container > h2 {
+        margin: 26px 0 14px;
+        font-size: 1.2rem;
+    }
+
+    /* Consulta individual */
+
     .consulta {
         flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 20px;
     }
 
     .consulta input {
-        width: auto;
+        width: 100%;
+        font-size: 16px;
     }
+
+    .consulta button {
+        width: 100%;
+        padding: 14px;
+    }
+
+    #resultado-consulta {
+        margin-bottom: 20px;
+    }
+
+    /* Pesquisa */
+
+    .busca-produtos {
+        padding: 10px;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .busca-produtos input,
+    .busca-produtos button {
+        width: 100%;
+    }
+
+    /* Categorias */
+
+    .category-filters {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        padding: 2px 2px 10px;
+    }
+
+    /* Cards dos produtos */
+
+    #lista-produtos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+
+    .product-title {
+        font-size: 1.1rem;
+    }
+
+    .product-description {
+        min-height: auto;
+    }
+
+    .product-price {
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+
+    .btn-buy {
+        padding: 14px;
+    }
+
+    /* Rodapé */
+
+    .site-footer {
+        margin: 24px -12px -12px;
+    }
+
+    .footer-content {
+        padding: 25px 14px;
+    }
+
+    .footer-content p {
+        font-size: 0.82rem;
+    }
+
+    .footer-brand h2 {
+        font-size: 1.6rem;
+    }
+
+    /* Carrinho de compras */
+
+    .layout-carrinho {
+        gap: 15px;
+    }
+
+    #carrinho-compras {
+        padding: 15px;
+    }
+
+    #carrinho-compras h2,
+    .resumo-pedido h2 {
+        font-size: 1.2rem;
+    }
+
+    .item-carrinho {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .imagem-carrinho {
+        width: 100%;
+        height: 120px;
+    }
+
+    .info-carrinho {
+        width: 100%;
+    }
+
+    .info-carrinho h3 {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .info-carrinho p {
+        text-align: center;
+    }
+
+    .controle-quantidade {
+        justify-content: center;
+    }
+
+    .controle-quantidade button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .btn-remover {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .resumo-pedido {
+        padding: 18px;
+    }
+
+    .resumo-pedido #total-carrinho {
+        font-size: 1.7rem;
+    }
+
+    .navegacao-carrinho {
+        justify-content: center;
+    }
+
+    .btn-carrinho {
+        width: 100%;
+    }
+
+    #btn-finalizar {
+        padding: 16px;
+    }
+
+}
+
+
+/* ==================================================
+   ACESSIBILIDADE - MOVIMENTO REDUZIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .carousel-product-image,
+    .carousel-art-card,
+    .carousel-badge,
+    .carousel-art-tag {
+        animation: none !important;
+    }
+
+    .sobre-card:hover,
+    .product-card:hover,
+    #btn-explorar-loja:hover {
+        transform: none;
+    }
+
 }
