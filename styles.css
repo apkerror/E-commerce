@@ -325,6 +325,61 @@ button.carousel-indicator[aria-current="true"] {
 }
 
 /* Conteúdo principal */
+/* Faixa com os pilares da loja */
+.benefits-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto 38px;
+}
+
+.benefit-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+}
+
+.benefit-icon {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 13px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-primaria);
+}
+
+.benefit-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.benefit-copy h2 {
+    margin: 0 0 4px;
+    color: var(--cor-titulo);
+    font-size: 1rem;
+}
+
+.benefit-copy p {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
 .container {
     max-width: 1400px;
     margin: auto;
@@ -534,6 +589,22 @@ button:hover {
 
 /* Ajustes para tablets */
 @media (max-width: 768px) {
+        .benefits-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .benefit-item {
+        min-height: 84px;
+        padding: 14px;
+    }
+
+    .benefit-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+    }
     body {
         padding: 15px;
     }
