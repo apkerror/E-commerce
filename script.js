@@ -70,6 +70,26 @@ function alterarQuantidade(id, valor) {
     renderizarCarrinho();
 }
 
+/* Remove um produto do carrinho de compras */
+function removerProduto(id) {
+
+    // Localiza a posição do produto no array
+    const indice = carrinho.findIndex(
+        item => item.id === id
+    );
+
+    // Verifica se o produto existe no carrinho
+    if (indice === -1) {
+        return;
+    }
+
+    // Remove o produto do array
+    carrinho.splice(indice, 1);
+
+    // Atualiza a interface do carrinho
+    renderizarCarrinho();
+}
+
 /* Atualiza a exibição dos produtos no carrinho */
 function renderizarCarrinho() {
 
@@ -116,6 +136,15 @@ function renderizarCarrinho() {
                         </button>
 
                     </div>
+
+                    <!-- Botão para remover o produto do carrinho -->
+                    <button
+                        class="btn-remover"
+                        onclick="removerProduto(${produto.id})"
+                    >
+                        Remover
+                    </button>
+
 
                 </div>
 
