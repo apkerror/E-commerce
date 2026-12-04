@@ -3,73 +3,227 @@
 <html lang="pt-br">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Meu Carrinho | VITRA</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
 </head>
 
 <body>
 
+    <!-- ==================================================
+         CABEÇALHO DA VITRA
+         ================================================== -->
+
+    <header class="site-header" id="topo">
+
+        <div class="header-content">
+
+            <!-- Logotipo da loja -->
+
+            <a class="store-logo"
+               href="index.html"
+               aria-label="VITRA, início">
+
+                <span class="store-logo-mark" aria-hidden="true">
+
+                    <svg width="26" height="26" viewBox="0 0 40 40">
+
+                        <path
+                            d="M8 8 L20 32 L32 8"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                    </svg>
+
+                </span>
+
+                <span class="store-logo-name">VITRA</span>
+
+            </a>
+
+
+            <!-- Menu de navegação -->
+
+            <nav class="main-nav" aria-label="Navegação principal">
+
+                <a href="index.html">Início</a>
+
+                <a href="index.html#area-produtos">
+                    Consultar produto
+                </a>
+
+                <a href="carrinho.html" aria-current="page">
+                    Carrinho
+                </a>
+
+            </nav>
+
+
+            <!-- Ícone do carrinho -->
+
+            <button
+                class="cart-button"
+                type="button"
+                aria-label="Carrinho de compras"
+            >
+
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        fill="currentColor"
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2ZM1 2v2h2l3.6 7.59-1.35 2.45C4.52 15.37 5.48 17 7 17h12v-2H7l1.1-2h7.45c.75 0 1.41-.41 1.75-1.03L21 4H5.21L4.27 2H1Zm5.21 4h11.42l-2.76 5H8.57L6.21 6ZM19 18c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2Z"
+                    />
+
+                </svg>
+
+                <!-- Contador de produtos -->
+
+                <span id="contador-carrinho" aria-live="polite">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================================================
+         CONTEÚDO PRINCIPAL
+         ================================================== -->
+
     <main class="container">
 
         <!-- Navegação para o catálogo -->
-        <a href="index.html" class="btn-voltar">
+
+        <a href="index.html#area-produtos" class="btn-voltar">
+
             &larr; Continuar comprando
+
         </a>
 
         <h1>Meu Carrinho</h1>
 
+
         <!-- Layout principal do carrinho -->
+
         <div class="layout-carrinho">
 
-            <!-- Produtos adicionados -->
+
+            <!-- ==================================================
+                 PRODUTOS ADICIONADOS
+                 ================================================== -->
+
             <section id="carrinho-compras">
 
                 <h2>Produtos adicionados</h2>
 
                 <div id="lista-carrinho">
+
                     <p>Seu carrinho está vazio.</p>
+
                 </div>
 
             </section>
 
-            <!-- Resumo do pedido -->
+
+            <!-- ==================================================
+                 RESUMO DO PEDIDO
+                 ================================================== -->
+
             <aside class="resumo-pedido">
 
                 <h2>Resumo do pedido</h2>
 
+
+                <!-- Quantidade de produtos -->
+
                 <div class="linha-resumo">
+
                     <span>Quantidade de itens</span>
-                    <span id="quantidade-carrinho">0</span>
+
+                    <span id="quantidade-carrinho" aria-live="polite">
+                        0
+                    </span>
+
                 </div>
 
+
+                <!-- Subtotal -->
+
                 <div class="linha-resumo">
+
                     <span>Subtotal</span>
-                    <span id="subtotal-carrinho">R$ 0,00</span>
+
+                    <span id="subtotal-carrinho">
+                        R$ 0,00
+                    </span>
+
                 </div>
 
+
+                <!-- Frete -->
+
                 <div class="linha-resumo">
+
                     <span>Frete</span>
+
                     <span>A calcular</span>
+
                 </div>
+
+
+                <!-- Valor total dos produtos -->
 
                 <div class="resumo-carrinho">
+
                     <h3>Total dos produtos:</h3>
-                    <span id="total-carrinho" aria-live="polite">R$ 0,00</span>
+
+                    <span id="total-carrinho" aria-live="polite">
+                        R$ 0,00
+                    </span>
+
                 </div>
+
+
+                <!-- Botão para finalizar a compra -->
 
                 <button
                     type="button"
                     id="btn-finalizar"
                     disabled
                 >
+
                     Finalizar compra
+
                 </button>
 
+
+                <!-- Aviso de compra demonstrativa -->
+
                 <p class="aviso-compra">
-                    Ambiente demonstrativo. Nenhum pagamento será realizado.
+
+                    Ambiente demonstrativo.
+                    Nenhum pagamento será realizado.
+
                 </p>
 
             </aside>
@@ -78,7 +232,37 @@
 
     </main>
 
-    <!-- JavaScript do carrinho -->
+
+    <!-- ==================================================
+         RODAPÉ DA VITRA
+         ================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h2>VITRA</h2>
+
+                <p>Descubra novas possibilidades.</p>
+
+            </div>
+
+            <p>
+                &copy; 2026 VITRA.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==================================================
+         JAVASCRIPT DO CARRINHO
+         ================================================== -->
+
     <script src="carrinho.js"></script>
 
 </body>
