@@ -305,3 +305,27 @@ button:hover {
 .btn-carrinho:hover {
     background-color: #0E7490;
 }
+
+/* ==================================================
+   CONTADOR DE PRODUTOS DO CARRINHO
+   ================================================== */
+
+#contador-carrinho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-carrinho:hover #contador-carrinho {
+    background-color: var(--cor-hover);
+}

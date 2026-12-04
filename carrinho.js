@@ -133,14 +133,38 @@ function calcularTotal() {
     });
 }
 
+/* Atualiza o contador de produtos do carrinho */
+function atualizarContadorCarrinho() {
+
+    // Localiza o contador na página
+    const contador = document.getElementById("contador-carrinho");
+
+    // Verifica se o contador existe
+    if (!contador) {
+        return;
+    }
+
+    // Soma as quantidades de todos os produtos
+    const quantidadeTotal = carrinho.reduce((total, produto) => {
+
+        return total + produto.quantidade;
+
+    }, 0);
+
+    // Atualiza o contador na interface
+    contador.textContent = quantidadeTotal;
+}
+
 function renderizarCarrinho() {
 
     // Salva os produtos no navegador
     salvarCarrinho();
 
+    // Atualiza o contador de produtos
+    atualizarContadorCarrinho();
+
     // Localiza os elementos do carrinho
     const listaCarrinho = document.getElementById("lista-carrinho");
-
     const totalCarrinho = document.getElementById("total-carrinho");
 
     // Verifica se a página possui a interface do carrinho
