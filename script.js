@@ -12,10 +12,51 @@ const API_URL = "https://dummyjson.com/products";
 const LIMITE_PRODUTOS = 20;
 
 /*
-    Armazena os produtos adicionados ao carrinho.
-    Inicialmente, o carrinho está vazio.
+    Recupera os produtos salvos no navegador.
+    Caso não existam produtos salvos,
+    inicializa o carrinho vazio.
 */
-const carrinho = [];
+const carrinho = carregarCarrinho();
+
+/* Recupera os produtos armazenados no navegador */
+function carregarCarrinho() {
+
+    try {
+
+        // Busca os dados salvos no localStorage
+        const dados = localStorage.getItem("carrinho");
+
+        // Converte os dados armazenados em um array
+        const produtos = JSON.parse(dados);
+
+        // Verifica se os dados recuperados são válidos
+        return Array.isArray(produtos) ? produtos : [];
+
+    } catch (erro) {
+
+        console.error("Erro ao recuperar o carrinho:", erro);
+
+        return [];
+    }
+}
+
+/* Salva os produtos do carrinho no navegador */
+function salvarCarrinho() {
+
+    try {
+
+        // Converte o array em texto e armazena os dados
+        localStorage.setItem(
+            "carrinho",
+            JSON.stringify(carrinho)
+        );
+
+    } catch (erro) {
+
+        console.error("Erro ao salvar o carrinho:", erro);
+
+    }
+}
 
 /* Adiciona um produto ao carrinho de compras */
 function adicionarAoCarrinho(produto) {
@@ -111,6 +152,9 @@ function calcularTotal() {
 }
 
 function renderizarCarrinho() {
+
+    // Salva os dados atualizados no navegador
+    salvarCarrinho();
 
     // Atualiza o valor total da compra
     calcularTotal();
@@ -440,8 +484,8 @@ document.getElementById("produto-id").addEventListener("keydown", function(event
 // INICIALIZAÇÃO DO PROJETO
 // ==================================================
 
-/*
-    Executa a função de carregamento assim que
-    o JavaScript chega ao final do arquivo.
-*/
+// Carrega os produtos disponíveis na API
 carregaProdutos();
+
+// Exibe os produtos recuperados do localStorage
+renderizarCarrinho();
