@@ -11,13 +11,6 @@ const API_URL = "https://dummyjson.com/products";
 */
 const LIMITE_PRODUTOS = 20;
 
-/*
-    Recupera os produtos salvos no navegador.
-    Caso não existam produtos salvos,
-    inicializa o carrinho vazio.
-*/
-
-
 // ==================================================
 // FUNÇÃO PARA CRIAR OS CARDS DOS PRODUTOS
 // ==================================================
@@ -173,7 +166,7 @@ async function carregaProdutos() {
     Ela utiliza o ID digitado pelo usuário para consultar
     diretamente o endereço /products/{id} da API.
 */
-async function consultaProduto() {
+async function consultaProduto(){
 
     // Captura o campo onde o usuário digita o ID
     const campoId = document.getElementById("produto-id");
@@ -185,7 +178,16 @@ async function consultaProduto() {
     const id = campoId.value.trim();
 
     // Verifica se o ID está dentro do intervalo permitido
-if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInteger(Number(id))) {
+        // Converte o ID digitado para número
+    const idNumerico = Number(id);
+
+    // Verifica se o ID está dentro do intervalo permitido
+    if (
+        id === "" ||
+        idNumerico < 1 ||
+        idNumerico > LIMITE_PRODUTOS ||
+        !Number.isInteger(idNumerico)
+    ) {
 
         resultado.innerHTML = `
             <p class="mensagem">
@@ -196,10 +198,11 @@ if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInt
         return;
     }
 
-    // Mostra uma mensagem enquanto a consulta é realizada
-    resultado.innerHTML = `
-        <p class="mensagem">Buscando produto...</p>
-    `;
+        resultado.innerHTML = `
+            <p class="mensagem">
+                Digite um ID válido entre 1 e ${LIMITE_PRODUTOS}.
+            </p>
+        `;
 
     try {
 
@@ -207,7 +210,7 @@ if (id === "" || Number(id) < 1 || Number(id) > LIMITE_PRODUTOS || !Number.isInt
             Busca um produto específico utilizando seu ID.
             Exemplo: /products/1 retorna o produto de ID 1.
         */
-        const resposta = await fetch(`${API_URL}/${id}`);
+        const resposta = await fetch(`${API_URL}/${idNumerico}`);
 
         // Verifica se o produto não existe na API
         if (resposta.status === 404) {

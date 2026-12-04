@@ -8,7 +8,6 @@
 
     <title>Meu Carrinho | E-commerce</title>
 
-    <!-- Estilização compartilhada do projeto -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -16,38 +15,71 @@
 
     <main class="container">
 
-        <!-- Link para retornar ao catálogo -->
+        <!-- Navegação para o catálogo -->
         <a href="index.html" class="btn-voltar">
             &larr; Continuar comprando
         </a>
 
-        <!-- Título principal da página -->
         <h1>Meu Carrinho</h1>
 
-        <!-- Área destinada ao carrinho de compras -->
-        <section id="carrinho-compras">
+        <!-- Layout principal do carrinho -->
+        <div class="layout-carrinho">
 
-            <h2>Produtos adicionados</h2>
+            <!-- Produtos adicionados -->
+            <section id="carrinho-compras">
 
-            <!-- Lista dos produtos do carrinho -->
-            <div id="lista-carrinho">
-                <p>Seu carrinho está vazio.</p>
-            </div>
+                <h2>Produtos adicionados</h2>
 
-            <!-- Resumo do valor total -->
-            <div class="resumo-carrinho">
-                <h3>
-                    Total:
-                    <span id="total-carrinho">R$ 0,00</span>
-                </h3>
-            </div>
+                <div id="lista-carrinho">
+                    <p>Seu carrinho está vazio.</p>
+                </div>
 
-        </section>
-        
+            </section>
+
+            <!-- Resumo do pedido -->
+            <aside class="resumo-pedido">
+
+                <h2>Resumo do pedido</h2>
+
+                <div class="linha-resumo">
+                    <span>Quantidade de itens</span>
+                    <span id="quantidade-carrinho">0</span>
+                </div>
+
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <span id="subtotal-carrinho">R$ 0,00</span>
+                </div>
+
+                <div class="linha-resumo">
+                    <span>Frete</span>
+                    <span>A calcular</span>
+                </div>
+
+                <div class="resumo-carrinho">
+                    <h3>Total dos produtos:</h3>
+                    <span id="total-carrinho" aria-live="polite">R$ 0,00</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="btn-finalizar"
+                    disabled
+                >
+                    Finalizar compra
+                </button>
+
+                <p class="aviso-compra">
+                    Ambiente demonstrativo. Nenhum pagamento será realizado.
+                </p>
+
+            </aside>
+
+        </div>
 
     </main>
 
-    <!-- Lógica do carrinho de compras -->
+    <!-- JavaScript do carrinho -->
     <script src="carrinho.js"></script>
 
 </body>
