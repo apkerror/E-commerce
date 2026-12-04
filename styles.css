@@ -19,8 +19,11 @@ body {
     line-height: 1.5;
 }
 
-/* Cabeçalho */
+/* Cabeçalho fixo durante a rolagem */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     margin: -20px -20px 32px;
     background-color: var(--cor-primaria);
     color: var(--cor-branco);
@@ -34,9 +37,9 @@ body {
     gap: 24px;
     width: 100%;
     max-width: 1400px;
-    min-height: 80px;
+    min-height: 68px;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 8px 24px;
 }
 
 .store-logo {
@@ -52,8 +55,8 @@ body {
 
 .store-logo-mark {
     display: grid;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     place-items: center;
     border-radius: 10px;
     background-color: var(--cor-secundaria);
@@ -83,8 +86,8 @@ body {
 .cart-button {
     display: grid;
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     place-items: center;
     border-radius: 10px;
@@ -324,7 +327,6 @@ button.carousel-indicator[aria-current="true"] {
     }
 }
 
-/* Conteúdo principal */
 /* Faixa com os pilares da loja */
 .benefits-strip {
     display: grid;
@@ -380,6 +382,8 @@ button.carousel-indicator[aria-current="true"] {
     font-size: 0.85rem;
     line-height: 1.45;
 }
+
+/* Conteúdo principal */
 .container {
     max-width: 1400px;
     margin: auto;
@@ -478,6 +482,44 @@ button:hover {
     min-width: 112px;
 }
 
+/* Filtros rápidos de categoria */
+.category-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 24px;
+}
+
+button.category-filter {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 16px;
+    border: 1px solid var(--cor-primaria);
+    border-radius: 999px;
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+button.category-filter:hover {
+    border-color: var(--cor-hover);
+    background-color: var(--cor-hover);
+    color: var(--cor-branco);
+}
+
+button.category-filter[aria-pressed="true"] {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+button.category-filter[aria-pressed="true"]:hover {
+    border-color: var(--cor-hover);
+    background-color: var(--cor-hover);
+}
+
 /* Cards dos produtos */
 #lista-produtos {
     display: grid;
@@ -560,7 +602,7 @@ button:hover {
     text-align: center;
 }
 
-/* Rodapé */
+/* Rodapé mais baixo */
 .site-footer {
     margin: 32px -20px -20px;
     background-color: var(--cor-primaria);
@@ -574,9 +616,9 @@ button:hover {
     justify-content: center;
     width: 100%;
     max-width: 1400px;
-    min-height: 76px;
+    min-height: 60px;
     margin: 0 auto;
-    padding: 18px 24px;
+    padding: 12px 24px;
     text-align: center;
 }
 
@@ -589,7 +631,7 @@ button:hover {
 
 /* Ajustes para tablets */
 @media (max-width: 768px) {
-        .benefits-strip {
+    .benefits-strip {
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
         margin-bottom: 24px;
@@ -605,6 +647,7 @@ button:hover {
         width: 44px;
         height: 44px;
     }
+
     body {
         padding: 15px;
     }
@@ -615,7 +658,7 @@ button:hover {
 
     .header-content {
         gap: 16px;
-        padding: 14px 20px;
+        padding: 10px 20px;
     }
 
     .main-nav {
@@ -683,8 +726,8 @@ button:hover {
     }
 
     .footer-content {
-        min-height: 72px;
-        padding: 16px 20px;
+        min-height: 56px;
+        padding: 10px 20px;
     }
 }
 
@@ -700,8 +743,8 @@ button:hover {
 
     .header-content {
         flex-wrap: wrap;
-        gap: 12px;
-        padding: 14px 16px;
+        gap: 8px;
+        padding: 10px 16px;
     }
 
     .main-nav {
@@ -710,7 +753,7 @@ button:hover {
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 12px 16px;
-        padding-top: 12px;
+        padding-top: 10px;
         border-top: 1px solid rgba(255, 255, 255, 0.25);
     }
 
@@ -829,6 +872,14 @@ button:hover {
         width: 100%;
     }
 
+    .category-filters {
+        flex-wrap: nowrap;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-x: auto;
+        padding: 2px 2px 10px;
+    }
+
     #lista-produtos {
         grid-template-columns: minmax(0, 1fr);
         gap: 15px;
@@ -870,8 +921,8 @@ button:hover {
     }
 
     .footer-content {
-        min-height: 68px;
-        padding: 16px 14px;
+        min-height: 52px;
+        padding: 10px 14px;
     }
 
     .footer-content p {
