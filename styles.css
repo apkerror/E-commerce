@@ -37,6 +37,9 @@ body {
     font-family: Arial, sans-serif;
     line-height: 1.5;
     min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
 }
 
 img {
@@ -1151,6 +1154,7 @@ button.category-filter[aria-pressed="true"]:hover {
 
 .site-footer {
     margin: 32px -20px -20px;
+    margin-top: auto;
     background-color: var(--cor-primaria);
     color: var(--cor-branco);
 }
@@ -2067,7 +2071,6 @@ button.category-filter[aria-pressed="true"]:hover {
 /* ==================================================
    ACESSIBILIDADE - MOVIMENTO REDUZIDO
    ================================================== */
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -2092,4 +2095,13 @@ button.category-filter[aria-pressed="true"]:hover {
         transform: none;
     }
 
+}
+body > .container {
+    width: 100%;
+    margin: 0 auto 32px;
+}
+
+body > .site-footer {
+    margin-top: auto;
+    flex-shrink: 0;
 }
