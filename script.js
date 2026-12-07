@@ -1111,8 +1111,8 @@ function carregarImagensCarrossel() {
 
             imagem.addEventListener("error", () => {
 
-                imagem.remove();
-
+                console.error("Erro ao carregar imagem:", imagem.src);
+                
             });
 
             container.appendChild(imagem);
